@@ -563,7 +563,15 @@
       var lat = card.dataset.lat;
       var lng = card.dataset.lng;
       if (lat && lng) {
-        locationsMap.src = 'https://www.google.com/maps?q=' + lat + ',' + lng + '&z=15&output=embed';
+        locationsMap.style.transition = 'opacity 0.4s ease';
+        locationsMap.style.opacity = '0.3';
+        
+        setTimeout(function() {
+          locationsMap.src = 'https://www.google.com/maps?q=' + lat + ',' + lng + '&z=15&output=embed';
+          locationsMap.onload = function() {
+            locationsMap.style.opacity = '1';
+          };
+        }, 300);
       }
     }
   }
@@ -599,6 +607,58 @@
       }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
       revealEls.forEach(function (el) { revealObserver.observe(el); });
     }
+  }
+
+  /* ---------------------------------------------------------
+     Testimonials Slider
+  --------------------------------------------------------- */
+  var testiGrid = document.getElementById('testiGrid');
+  var testiPrev = document.getElementById('testiPrev');
+  var testiNext = document.getElementById('testiNext');
+
+  if (testiGrid && testiPrev && testiNext) {
+    // 400px width + 24px gap
+    var scrollAmount = 424; 
+    
+    testiPrev.addEventListener('click', function() {
+      testiGrid.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+    });
+    
+    testiNext.addEventListener('click', function() {
+      testiGrid.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+    });
+
+    var testiAutoTimer = null;
+    var testiDirection = 1; // 1 for right, -1 for left
+    
+    function startTestiAutoPlay() {
+      if (prefersReducedMotion) return;
+      stopTestiAutoPlay();
+      testiAutoTimer = setInterval(function() {
+        var isAtEnd = Math.ceil(testiGrid.scrollLeft + testiGrid.clientWidth) >= testiGrid.scrollWidth;
+        var isAtStart = testiGrid.scrollLeft <= 0;
+        
+        if (testiDirection === 1 && isAtEnd) {
+          testiDirection = -1;
+        } else if (testiDirection === -1 && isAtStart) {
+          testiDirection = 1;
+        }
+        
+        testiGrid.scrollBy({ left: scrollAmount * testiDirection, behavior: 'smooth' });
+      }, 3500); // scrolls every 3.5 seconds
+    }
+    
+    function stopTestiAutoPlay() {
+      if (testiAutoTimer) clearInterval(testiAutoTimer);
+    }
+    
+    var testiWrapper = testiGrid.parentElement;
+    testiWrapper.addEventListener('mouseenter', stopTestiAutoPlay);
+    testiWrapper.addEventListener('mouseleave', startTestiAutoPlay);
+    testiWrapper.addEventListener('focusin', stopTestiAutoPlay);
+    testiWrapper.addEventListener('focusout', startTestiAutoPlay);
+    
+    startTestiAutoPlay();
   }
 
   /* ---------------------------------------------------------
