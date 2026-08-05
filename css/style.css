@@ -1060,11 +1060,13 @@ button:focus-visible,
 }
 .ribbon__inner { display: flex; flex-direction: column; align-items: center; }
 .ribbon__stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  align-items: center;
   width: 100%;
-  max-width: 900px;
+  max-width: 1400px;
+  gap: 30px;
 }
 .stat { display: flex; flex-direction: column; gap: 4px; }
 .stat__num {
@@ -1374,7 +1376,7 @@ button:focus-visible,
 .footer__col { display: flex; flex-direction: column; gap: 10px; }
 .footer__col a { font-size: 0.9rem; color: #e9d3bd; transition: color var(--transition); }
 .footer__col a:hover { color: var(--gold-light); }
-.footer__note { font-size: 0.82rem; color: #b99b84; margin-top: 6px; }
+.footer__note { font-size: 0.82rem; color: #ffffff; margin-top: 6px; }
 .footer__bottom {
   text-align: center;
   padding: 22px 0;
