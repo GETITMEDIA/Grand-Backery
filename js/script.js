@@ -662,6 +662,36 @@
   }
 
   /* ---------------------------------------------------------
+     Menu Filtering
+  --------------------------------------------------------- */
+  var menuTabs = document.querySelectorAll('.menu-tab');
+  var menuItems = document.querySelectorAll('.cake-card');
+
+  if (menuTabs.length > 0) {
+    menuTabs.forEach(function(tab) {
+      tab.addEventListener('click', function() {
+        // Remove active class from all tabs
+        menuTabs.forEach(function(t) { t.classList.remove('is-active'); });
+        // Add active class to clicked tab
+        this.classList.add('is-active');
+
+        var filterValue = this.getAttribute('data-filter');
+
+        // Filter items
+        menuItems.forEach(function(item) {
+          var category = item.getAttribute('data-category');
+          // If 'all', show item. If category matches filter, show item. Otherwise hide.
+          if (filterValue === 'all' || category === filterValue) {
+            item.classList.remove('hidden');
+          } else {
+            item.classList.add('hidden');
+          }
+        });
+      });
+    });
+  }
+
+  /* ---------------------------------------------------------
      Init
   --------------------------------------------------------- */
   renderCart();

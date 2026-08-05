@@ -824,6 +824,43 @@ button:focus-visible,
    =================================================================== */
 .menu { padding: 80px 0; background: #fffbf5; }
 
+.menu-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 30px 0 45px 0;
+}
+
+.menu-tab {
+  padding: 10px 24px;
+  border: 1.5px solid var(--gold);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--maroon);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.menu-tab:hover {
+  background: rgba(201, 162, 74, 0.1);
+}
+
+.menu-tab.is-active {
+  background: var(--gold);
+  color: var(--maroon-dark);
+  border-color: var(--gold);
+  box-shadow: 0 4px 15px rgba(201, 162, 74, 0.4);
+}
+
+.hidden {
+  display: none !important;
+}
+
 .cake-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1448,19 +1485,25 @@ button:focus-visible,
 
 .lightbox__content {
   position: relative;
-  max-width: 90vw;
-  max-height: 90vh;
+  width: 90vw;
+  max-width: 700px;
+  height: 80vh;
+  max-height: 700px;
+  background: #fff;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
   border-radius: 12px;
   overflow: hidden;
   transform: scale(0.94);
   transition: transform var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .lightbox.is-open .lightbox__content { transform: scale(1); }
 
 .lightbox__content img {
-  max-width: 100%;
-  max-height: 90vh;
+  width: 100%;
+  height: 100%;
   display: block;
   object-fit: contain;
 }
