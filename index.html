@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grand Bakery — Puducherry | Since 1963</title>
+<meta name="description" content="Grand Bakery, Puducherry — heritage bakery since 1963. Home of Biscoff Kunafa, Pistachio Kunafa, Milk Dessert &amp; Mango Tres Leches. Order on WhatsApp.">
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Marck+Script&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<noscript><style>.reveal{opacity:1!important;transform:none!important;}</style></noscript>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ============ TOP UTILITY BAR ============ -->
+<div class="topbar" id="topbar">
+  <div class="topbar__inner">
+    <div class="topbar__static" aria-label="Contact number">
+      <span class="topbar__item">Welcome to Grand Bakery — Call or WhatsApp us: <a href="tel:+919597310500" style="font-weight: 600; text-decoration: underline;">+91 95973 10500</a></span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MAIN NAV ============ -->
+<header class="nav" id="mainNav">
+  <div class="nav__inner">
+    <a href="#home" class="nav__logo" aria-label="Grand Bakery — Home">
+      <img src="images/logo.png" alt="Grand Bakery crest — Since 1963" width="130" height="130">
+      <span class="nav__logo-text">
+        <strong>GRAND Bakery</strong>
+        <em>Since 1963</em>
+      </span>
+    </a>
+
+    <nav class="nav__links" id="navLinks" aria-label="Primary">
+      <a href="#home">Home</a>
+      <div class="nav__dropdown">
+        <a href="#menu" class="nav__dropdown-toggle">Menu</a>
+        <div class="nav__dropdown-menu">
+          <a href="#menu-cakes">Cakes</a>
+          <a href="#menu-breads">Breads</a>
+          <a href="#menu-puffs">Puffs</a>
+          <a href="#menu-buns">Buns</a>
+          <a href="#menu-biscuits">Biscuits</a>
+        </div>
+      </div>
+      <a href="#specialities">Specialities</a>
+      <a href="#call-us">Call Us</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#locations">Branches</a>
+      <a href="#about">About Us</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="nav__actions">
+      <button type="button" class="nav__cart" id="cartToggle" aria-haspopup="dialog" aria-controls="cartDrawer" aria-label="Open cart">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M7 18c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zM7.2 14.9l.03-.11L8.1 13h7.45c.75 0 1.41-.41 1.75-1.03L21.7 4H5.21l-.94-2H1v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2H19v-2H7.42c-.13 0-.22-.11-.22-.24z"/></svg>
+        <span class="nav__cart-badge" id="cartBadge" hidden>0</span>
+      </button>
+      <button type="button" class="nav__hamburger" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ HERO (3-SLIDE CAROUSEL USING USER'S CAKES) ============ -->
+  <section class="hero hero--creme" id="home" aria-roledescription="carousel" aria-label="Featured signature cakes">
+    
+    <!-- Giant Backdrop Typography Layer -->
+    <div class="hero__bg-typography" aria-hidden="true">
+      <span class="hero__bg-text hero__bg-text--left">GRA</span>
+      <span class="hero__bg-text hero__bg-text--mid">nd. Bakery</span>
+      <span class="hero__bg-text hero__bg-text--right">ND.</span>
+    </div>
+
+    <div class="container hero__container">
+      
+      <!-- Slide Content Layers (3 User Cakes) -->
+      <div class="hero__slides" id="heroSlides">
+
+        <!-- Slide 0: image_1.png (2-Tier Celebration Nut Cake) -->
+        <div class="hero__slide is-active" data-slide="0">
+          <div class="hero__slide-grid">
+            <!-- Left Side Content -->
+            <div class="hero__left-content">
+              <span class="hero__slide-badge">🎂 HANDCRAFTED 2-TIER SPECIALITY</span>
+              <h1 class="hero__artisan-title">
+                We create artisan cakes that <span class="text-gold-highlight">become the heart of every memory.</span>
+              </h1>
+              <p class="hero__artisan-desc">
+                Handcrafted 2-tier chocolate fudge celebration cake coated with roasted crunch nuts, fresh fruit slices, and gold birthday toppers. Baked fresh daily in Puducherry.
+              </p>
+              <div class="hero__left-actions">
+                <a href="#menu" class="btn btn-creme-pill">Explore Our Menu</a>
+                <a href="https://wa.me/919597310500?text=Hi%20Grand%20Bakery%2C%20I%20want%20to%20order%20the%202-Tier%20Nutty%20Celebration%20Cake!" target="_blank" rel="noopener" class="btn btn-creme-outline">Order on WhatsApp</a>
+              </div>
+            </div>
+
+            <!-- Center Image Showcase -->
+            <div class="hero__center-display">
+              <div class="hero__center-image-wrap">
+                <img src="images/image_1.png" alt="2-Tier Celebration Nut Cake with Strawberries and Apple Slices" class="hero__center-cake">
+              </div>
+              <div class="hero__annotation-badge">
+                <div class="annotation-dot" aria-hidden="true"></div>
+                <p class="annotation-text">2-Tier Roasted Nut Fudge Cake with Strawberries.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 1: image_2.png (Floral Gold Wedding Cake) -->
+        <div class="hero__slide" data-slide="1">
+          <div class="hero__slide-grid">
+            <!-- Left Side Content -->
+            <div class="hero__left-content">
+              <span class="hero__slide-badge">✨ ELEGANT WEDDING SPECIALITY</span>
+              <h1 class="hero__artisan-title">
+                Make your day unforgettable with our <span class="text-gold-highlight">Floral Gold Wedding Cake.</span>
+              </h1>
+              <p class="hero__artisan-desc">
+                A four-tier white and gold wedding cake finished with handcrafted sugar flowers, delicate gold leaf detailing, and a heritage cake stand — designed for your most memorable celebration.
+              </p>
+              <div class="hero__left-actions">
+                <a href="https://wa.me/919597310500?text=Hi%20Grand%20Bakery%2C%20I%20want%20to%20enquire%20about%20the%20Floral%20Gold%20Wedding%20Cake!" target="_blank" rel="noopener" class="btn btn-creme-pill">Enquire for Weddings</a>
+              </div>
+            </div>
+
+            <!-- Center Image Showcase -->
+            <div class="hero__center-display">
+              <div class="hero__center-image-wrap">
+                <img src="images/image_2.png" alt="Four-tier white and gold floral wedding cake" class="hero__center-cake">
+              </div>
+              <div class="hero__annotation-badge">
+                <div class="annotation-dot" aria-hidden="true"></div>
+                <p class="annotation-text">Handcrafted Sugar Flowers with Gold Leaf Detailing.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+
+      </div>
+
+      <!-- Right Column Controls & Custom Cake Consultation Card -->
+      <div class="hero__right-content">
+        
+        <!-- Flavor / Cake Collection Selector Tab List -->
+        <div class="hero__flavors" role="tablist" aria-label="Choose your cake">
+          <p class="hero__flavors-label">Select Hero Cake</p>
+          <div class="hero__flavors-row">
+            <button type="button" class="hero__flavor is-active" role="tab" aria-selected="true" aria-label="2-Tier Celebration Cake" data-slide="0">
+              <img src="images/image_1.png" alt="2-Tier Celebration Cake">
+              <span>2-Tier Nutty</span>
+            </button>
+            <button type="button" class="hero__flavor" role="tab" aria-selected="false" aria-label="Floral Gold Wedding Cake" data-slide="1">
+              <img src="images/image_2.png" alt="Floral Gold Wedding Cake">
+              <span>Wedding Cake</span>
+            </button>
+
+          </div>
+        </div>
+
+        <!-- Consultation Card ("Let's Design Your Dream Cake") -->
+        <div class="hero__consultation-card">
+          <div class="consultation-card__inner">
+            <div class="consultation-card__header">
+              <div class="consultation-avatar">
+                <img src="images/logo.png" alt="Grand Bakery Master Baker">
+              </div>
+              <div class="consultation-titles">
+                <h3 class="consultation-title">Let's Design Your Dream Cake</h3>
+                <p class="consultation-sub">Fill out the form or chat on WhatsApp to begin designing your custom theme cake.</p>
+              </div>
+            </div>
+            <a href="https://wa.me/919597310500?text=Hi%20Grand%20Bakery%2C%20I%20would%20like%20to%20schedule%20a%20custom%20cake%20design%20consultation." target="_blank" rel="noopener" class="btn btn-consultation">
+              Schedule a Call
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Bottom Scroll & Arrow Controls -->
+    <button type="button" class="hero__scroll-down" id="heroScrollDown" aria-label="Scroll to menu">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 16.5 4.5 9l1.4-1.4L12 13.7l6.1-6.1L19.5 9z"/></svg>
+    </button>
+
+    <div class="hero__arrows">
+      <button type="button" class="hero__arrow hero__arrow--prev" id="heroPrev" aria-label="Previous slide">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"/></svg>
+      </button>
+      <button type="button" class="hero__arrow hero__arrow--next" id="heroNext" aria-label="Next slide">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8.6 16.6 10 18l6-6-6-6-1.4 1.4L13.2 12z"/></svg>
+      </button>
+    </div>
+
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="about" id="about">
+
+    <!-- Decorative hand-drawn flourishes (pure SVG, no external image) -->
+    <svg class="about__flourish about__flourish--left" viewBox="0 0 140 100" aria-hidden="true">
+      <path d="M10,80 C10,40 40,10 80,10 C110,10 130,30 130,55 C130,75 115,90 95,88 C80,86 72,75 78,65 C82,58 92,58 94,65" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <svg class="about__flourish about__flourish--right" viewBox="0 0 140 100" aria-hidden="true">
+      <path d="M10,80 C10,40 40,10 80,10 C110,10 130,30 130,55 C130,75 115,90 95,88 C80,86 72,75 78,65 C82,58 92,58 94,65" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+
+    <div class="container about__inner">
+      <div class="about__media reveal">
+        <div class="about__collage">
+          <img src="images/Grand Bakery_images/lotus-biscoff-cake.jpeg" alt="A Grand Bakery signature cake, handcrafted and finished with a real Biscoff biscuit" class="about__img about__img--main">
+          <div class="about__logo-card">
+            <img src="images/logo.png" alt="Grand Bakery Crest Logo" class="about__logo-img">
+          </div>
+        </div>
+        <div class="about__badge">
+          <span>Since<br>1963</span>
+        </div>
+      </div>
+
+      <div class="about__content reveal">
+        <p class="section-eyebrow">Our Story</p>
+        <h2 class="section-title">A Puducherry Legacy, Baked Fresh Every Day</h2>
+        <p class="about__text">Grand Bakery began in 1963 as a single shop in Puducherry with one simple promise: everything leaves the counter as fresh as it was made. Six decades later, that promise hasn't changed — only the number of doors it's baked behind.</p>
+        <p class="about__text">Today we're a family-run bakery with four branches across the city, known for our made-to-order kunafa, real-fruit dessert cups, and custom celebration cakes designed around your theme. Every order can be placed in person or straight over WhatsApp.</p>
+
+        <p class="about__quote">"Where every cake tells a story."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 50+ YEARS RIBBON BAND ============ -->
+  <section class="ribbon">
+    <div class="container ribbon__inner">
+
+      <div class="ribbon__stats" id="stats-ribbon">
+        <div class="stat">
+          <span class="stat__num"><span class="counter" data-target="1963">0</span></span>
+          <span class="stat__label">Est.</span>
+        </div>
+        <div class="stat">
+          <span class="stat__num"><span class="counter" data-target="4">0</span></span>
+          <span class="stat__label">Branches</span>
+        </div>
+        <div class="stat">
+          <span class="stat__num"><span class="counter" data-target="50">0</span>+</span>
+          <span class="stat__label">Years</span>
+        </div>
+        <div class="stat">
+          <span class="stat__num"><span class="counter" data-target="4">0</span><span class="star" style="font-size: 0.8em; margin-left: 2px;">★</span></span>
+          <span class="stat__label">Rated</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MENU / SIGNATURE CAKES ============ -->
+  <section class="menu" id="menu">
+    <div class="container">
+      <p class="section-eyebrow reveal">Straight From the Oven</p>
+      <h2 class="section-title reveal">Signature Cakes &amp; Gourmet Cups</h2>
+      <p class="section-sub reveal">Tap or hover any cake for ingredients and flavor notes. Order for instant branch pickup or WhatsApp delivery across Puducherry.</p>
+
+      <div class="cake-grid">
+        <article class="cake-card reveal" data-cake-id="white-chocolate-glazed-cake" data-name="White Chocolate Glazed Cake" data-img="images/Grand Bakery_images/white-chocolate-glazed-cake.jpeg">
+          <div class="cake-media">
+            <button type="button" class="cake-image-btn" data-action="open-lightbox" aria-label="View White Chocolate Glazed Cake details">
+              <img src="images/Grand Bakery_images/white-chocolate-glazed-cake.jpeg" alt="White Chocolate Glazed Cake" class="cake-photo" loading="lazy">
+            </button>
+          </div>
+          <div class="cake-info">
+            <h3 class="cake-name">White Chocolate Glazed Cake</h3>
+            <p class="cake-tagline">Smooth white chocolate mirror glaze with dark chocolate decorations.</p>
+            <div class="cake-meta" style="justify-content: flex-end; margin-top: auto;">
+              <button type="button" class="btn btn-add" data-action="add-to-cart" style="width: 100%;">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+        <article class="cake-card reveal" data-cake-id="caramel-almond-cake" data-name="Caramel Almond Cake" data-img="images/Grand Bakery_images/caramel-almond-cake.jpeg">
+          <div class="cake-media">
+            <button type="button" class="cake-image-btn" data-action="open-lightbox" aria-label="View Caramel Almond Cake details">
+              <img src="images/Grand Bakery_images/caramel-almond-cake.jpeg" alt="Caramel Almond Cake" class="cake-photo" loading="lazy">
+            </button>
+          </div>
+          <div class="cake-info">
+            <h3 class="cake-name">Caramel Almond Cake</h3>
+            <p class="cake-tagline">Rich orange caramel glaze topped with toasted almond slices.</p>
+            <div class="cake-meta" style="justify-content: flex-end; margin-top: auto;">
+              <button type="button" class="btn btn-add" data-action="add-to-cart" style="width: 100%;">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+        <article class="cake-card reveal" data-cake-id="butterscotch-cream-cake" data-name="Butterscotch Cream Cake" data-img="images/Grand Bakery_images/butterscotch-cream-cake.jpeg">
+          <div class="cake-media">
+            <button type="button" class="cake-image-btn" data-action="open-lightbox" aria-label="View Butterscotch Cream Cake details">
+              <img src="images/Grand Bakery_images/butterscotch-cream-cake.jpeg" alt="Butterscotch Cream Cake" class="cake-photo" loading="lazy">
+            </button>
+          </div>
+          <div class="cake-info">
+            <h3 class="cake-name">Butterscotch Cream Cake</h3>
+            <p class="cake-tagline">Classic butterscotch cream cake topped with cherries and almond flakes.</p>
+            <div class="cake-meta" style="justify-content: flex-end; margin-top: auto;">
+              <button type="button" class="btn btn-add" data-action="add-to-cart" style="width: 100%;">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+        <article class="cake-card reveal" data-cake-id="pistachio-glazed-cake" data-name="Pistachio Glazed Cake" data-img="images/Grand Bakery_images/pistachio-glazed-cake.jpeg">
+          <div class="cake-media">
+            <button type="button" class="cake-image-btn" data-action="open-lightbox" aria-label="View Pistachio Glazed Cake details">
+              <img src="images/Grand Bakery_images/pistachio-glazed-cake.jpeg" alt="Pistachio Glazed Cake" class="cake-photo" loading="lazy">
+            </button>
+          </div>
+          <div class="cake-info">
+            <h3 class="cake-name">Pistachio Glazed Cake</h3>
+            <p class="cake-tagline">Vibrant green pistachio mirror glaze cake topped with chocolate fans.</p>
+            <div class="cake-meta" style="justify-content: flex-end; margin-top: auto;">
+              <button type="button" class="btn btn-add" data-action="add-to-cart" style="width: 100%;">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+        <article class="cake-card reveal" data-cake-id="mint-chocolate-glazed-cake" data-name="Mint Chocolate Glazed Cake" data-img="images/Grand Bakery_images/mint-chocolate-glazed-cake.jpeg">
+          <div class="cake-media">
+            <button type="button" class="cake-image-btn" data-action="open-lightbox" aria-label="View Mint Chocolate Glazed Cake details">
+              <img src="images/Grand Bakery_images/mint-chocolate-glazed-cake.jpeg" alt="Mint Chocolate Glazed Cake" class="cake-photo" loading="lazy">
+            </button>
+          </div>
+          <div class="cake-info">
+            <h3 class="cake-name">Mint Chocolate Glazed Cake</h3>
+            <p class="cake-tagline">Milk chocolate cake drizzled with green mint chocolate.</p>
+            <div class="cake-meta" style="justify-content: flex-end; margin-top: auto;">
+              <button type="button" class="btn btn-add" data-action="add-to-cart" style="width: 100%;">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+        <article class="cake-card reveal" data-cake-id="classic-milk-chocolate-cake" data-name="Classic Milk Chocolate Cake" data-img="images/Grand Bakery_images/classic-milk-chocolate-cake.jpeg">
+          <div class="cake-media">
+            <button type="button" class="cake-image-btn" data-action="open-lightbox" aria-label="View Classic Milk Chocolate Cake details">
+              <img src="images/Grand Bakery_images/classic-milk-chocolate-cake.jpeg" alt="Classic Milk Chocolate Cake" class="cake-photo" loading="lazy">
+            </button>
+          </div>
+          <div class="cake-info">
+            <h3 class="cake-name">Classic Milk Chocolate Cake</h3>
+            <p class="cake-tagline">Indulgent milk chocolate glaze cake with chocolate swirls.</p>
+            <div class="cake-meta" style="justify-content: flex-end; margin-top: auto;">
+              <button type="button" class="btn btn-add" data-action="add-to-cart" style="width: 100%;">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+        <article class="cake-card reveal" data-cake-id="praline-caramel-cake" data-name="Praline Caramel Cake" data-img="images/Grand Bakery_images/praline-caramel-cake.jpeg">
+          <div class="cake-media">
+            <button type="button" class="cake-image-btn" data-action="open-lightbox" aria-label="View Praline Caramel Cake details">
+              <img src="images/Grand Bakery_images/praline-caramel-cake.jpeg" alt="Praline Caramel Cake" class="cake-photo" loading="lazy">
+            </button>
+          </div>
+          <div class="cake-info">
+            <h3 class="cake-name">Praline Caramel Cake</h3>
+            <p class="cake-tagline">Butterscotch glaze cake with chopped praline nuts.</p>
+            <div class="cake-meta" style="justify-content: flex-end; margin-top: auto;">
+              <button type="button" class="btn btn-add" data-action="add-to-cart" style="width: 100%;">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+        <article class="cake-card reveal" data-cake-id="lotus-biscoff-cake" data-name="Lotus Biscoff Cake" data-img="images/Grand Bakery_images/lotus-biscoff-cake.jpeg">
+          <div class="cake-media">
+            <button type="button" class="cake-image-btn" data-action="open-lightbox" aria-label="View Lotus Biscoff Cake details">
+              <img src="images/Grand Bakery_images/lotus-biscoff-cake.jpeg" alt="Lotus Biscoff Cake" class="cake-photo" loading="lazy">
+            </button>
+          </div>
+          <div class="cake-info">
+            <h3 class="cake-name">Lotus Biscoff Cake</h3>
+            <p class="cake-tagline">Premium Lotus Biscoff glaze cake topped with a Biscoff biscuit.</p>
+            <div class="cake-meta" style="justify-content: flex-end; margin-top: auto;">
+              <button type="button" class="btn btn-add" data-action="add-to-cart" style="width: 100%;">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+        <article class="cake-card reveal" data-cake-id="mango-pistachio-cake" data-name="Mango Pistachio Cake" data-img="images/Grand Bakery_images/mango-pistachio-cake.jpeg">
+          <div class="cake-media">
+            <button type="button" class="cake-image-btn" data-action="open-lightbox" aria-label="View Mango Pistachio Cake details">
+              <img src="images/Grand Bakery_images/mango-pistachio-cake.jpeg" alt="Mango Pistachio Cake" class="cake-photo" loading="lazy">
+            </button>
+          </div>
+          <div class="cake-info">
+            <h3 class="cake-name">Mango Pistachio Cake</h3>
+            <p class="cake-tagline">Mango mirror glaze cake decorated with pistachio slivers and cherries.</p>
+            <div class="cake-meta" style="justify-content: flex-end; margin-top: auto;">
+              <button type="button" class="btn btn-add" data-action="add-to-cart" style="width: 100%;">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+        <article class="cake-card reveal" data-cake-id="dark-chocolate-mirror-glaze" data-name="Dark Chocolate Mirror Glaze" data-img="images/Grand Bakery_images/dark-chocolate-mirror-glaze-cake.jpeg">
+          <div class="cake-media">
+            <button type="button" class="cake-image-btn" data-action="open-lightbox" aria-label="View Dark Chocolate Mirror Glaze details">
+              <img src="images/Grand Bakery_images/dark-chocolate-mirror-glaze-cake.jpeg" alt="Dark Chocolate Mirror Glaze" class="cake-photo" loading="lazy">
+            </button>
+          </div>
+          <div class="cake-info">
+            <h3 class="cake-name">Dark Chocolate Mirror Glaze</h3>
+            <p class="cake-tagline">Glossy dark chocolate mirror glaze cake with chocolate flakes.</p>
+            <div class="cake-meta" style="justify-content: flex-end; margin-top: auto;">
+              <button type="button" class="btn btn-add" data-action="add-to-cart" style="width: 100%;">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+        <article class="cake-card reveal" data-cake-id="chocolate-chip-caramel-cake" data-name="Chocolate Chip Caramel Cake" data-img="images/Grand Bakery_images/chocolate-chip-caramel-cake.jpeg">
+          <div class="cake-media">
+            <button type="button" class="cake-image-btn" data-action="open-lightbox" aria-label="View Chocolate Chip Caramel Cake details">
+              <img src="images/Grand Bakery_images/chocolate-chip-caramel-cake.jpeg" alt="Chocolate Chip Caramel Cake" class="cake-photo" loading="lazy">
+            </button>
+          </div>
+          <div class="cake-info">
+            <h3 class="cake-name">Chocolate Chip Caramel Cake</h3>
+            <p class="cake-tagline">Caramel cream cake studded with chocolate and vanilla chips.</p>
+            <div class="cake-meta" style="justify-content: flex-end; margin-top: auto;">
+              <button type="button" class="btn btn-add" data-action="add-to-cart" style="width: 100%;">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+        <article class="cake-card reveal" data-cake-id="red-velvet-glaze-cake" data-name="Red Velvet Glaze Cake" data-img="images/Grand Bakery_images/red-velvet-glaze-cake.jpeg">
+          <div class="cake-media">
+            <button type="button" class="cake-image-btn" data-action="open-lightbox" aria-label="View Red Velvet Glaze Cake details">
+              <img src="images/Grand Bakery_images/red-velvet-glaze-cake.jpeg" alt="Red Velvet Glaze Cake" class="cake-photo" loading="lazy">
+            </button>
+          </div>
+          <div class="cake-info">
+            <h3 class="cake-name">Red Velvet Glaze Cake</h3>
+            <p class="cake-tagline">Red velvet crumb-coated cake with chocolate glaze and red hearts.</p>
+            <div class="cake-meta" style="justify-content: flex-end; margin-top: auto;">
+              <button type="button" class="btn btn-add" data-action="add-to-cart" style="width: 100%;">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+        <article class="cake-card reveal" data-cake-id="pistachio-dessert-cups-set" data-name="Pistachio Dessert Cups Set" data-img="images/Grand Bakery_images/pistachio-dessert-cups-set.jpeg">
+          <div class="cake-media">
+            <button type="button" class="cake-image-btn" data-action="open-lightbox" aria-label="View Pistachio Dessert Cups Set details">
+              <img src="images/Grand Bakery_images/pistachio-dessert-cups-set.jpeg" alt="Pistachio Dessert Cups Set" class="cake-photo" loading="lazy">
+            </button>
+          </div>
+          <div class="cake-info">
+            <h3 class="cake-name">Pistachio Dessert Cups Set</h3>
+            <p class="cake-tagline">A set of individual pistachio mousse cups with chocolate bases.</p>
+            <div class="cake-meta" style="justify-content: flex-end; margin-top: auto;">
+              <button type="button" class="btn btn-add" data-action="add-to-cart" style="width: 100%;">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+        <article class="cake-card reveal" data-cake-id="lotus-biscoff-dessert-cup" data-name="Lotus Biscoff Dessert Cup" data-img="images/Grand Bakery_images/lotus-biscoff-dessert-cup.jpeg">
+          <div class="cake-media">
+            <button type="button" class="cake-image-btn" data-action="open-lightbox" aria-label="View Lotus Biscoff Dessert Cup details">
+              <img src="images/Grand Bakery_images/lotus-biscoff-dessert-cup.jpeg" alt="Lotus Biscoff Dessert Cup" class="cake-photo" loading="lazy">
+            </button>
+          </div>
+          <div class="cake-info">
+            <h3 class="cake-name">Lotus Biscoff Dessert Cup</h3>
+            <p class="cake-tagline">Individual dessert cup with layers of cream and Lotus Biscoff glaze.</p>
+            <div class="cake-meta" style="justify-content: flex-end; margin-top: auto;">
+              <button type="button" class="btn btn-add" data-action="add-to-cart" style="width: 100%;">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+        <article class="cake-card reveal" data-cake-id="lotus-biscoff-dessert-cups-set" data-name="Lotus Biscoff Dessert Cups Set" data-img="images/Grand Bakery_images/lotus-biscoff-dessert-cups-set.jpeg">
+          <div class="cake-media">
+            <button type="button" class="cake-image-btn" data-action="open-lightbox" aria-label="View Lotus Biscoff Dessert Cups Set details">
+              <img src="images/Grand Bakery_images/lotus-biscoff-dessert-cups-set.jpeg" alt="Lotus Biscoff Dessert Cups Set" class="cake-photo" loading="lazy">
+            </button>
+          </div>
+          <div class="cake-info">
+            <h3 class="cake-name">Lotus Biscoff Dessert Cups Set</h3>
+            <p class="cake-tagline">A set of individual Lotus Biscoff dessert cups.</p>
+            <div class="cake-meta" style="justify-content: flex-end; margin-top: auto;">
+              <button type="button" class="btn btn-add" data-action="add-to-cart" style="width: 100%;">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+        <article class="cake-card reveal" data-cake-id="pistachio-mousse-dessert-cup" data-name="Pistachio Mousse Dessert Cup" data-img="images/Grand Bakery_images/pistachio-mousse-dessert-cup.jpeg">
+          <div class="cake-media">
+            <button type="button" class="cake-image-btn" data-action="open-lightbox" aria-label="View Pistachio Mousse Dessert Cup details">
+              <img src="images/Grand Bakery_images/pistachio-mousse-dessert-cup.jpeg" alt="Pistachio Mousse Dessert Cup" class="cake-photo" loading="lazy">
+            </button>
+          </div>
+          <div class="cake-info">
+            <h3 class="cake-name">Pistachio Mousse Dessert Cup</h3>
+            <p class="cake-tagline">Individual layered pistachio cream mousse cup.</p>
+            <div class="cake-meta" style="justify-content: flex-end; margin-top: auto;">
+              <button type="button" class="btn btn-add" data-action="add-to-cart" style="width: 100%;">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+        <article class="cake-card reveal" data-cake-id="pistachio-whipped-cream-cup" data-name="Pistachio Whipped Cream Cup" data-img="images/Grand Bakery_images/pistachio-whipped-cream-dessert-cup.jpeg">
+          <div class="cake-media">
+            <button type="button" class="cake-image-btn" data-action="open-lightbox" aria-label="View Pistachio Whipped Cream Cup details">
+              <img src="images/Grand Bakery_images/pistachio-whipped-cream-dessert-cup.jpeg" alt="Pistachio Whipped Cream Cup" class="cake-photo" loading="lazy">
+            </button>
+          </div>
+          <div class="cake-info">
+            <h3 class="cake-name">Pistachio Whipped Cream Cup</h3>
+            <p class="cake-tagline">Dessert cup topped with whipped cream and pistachio sprinkles.</p>
+            <div class="cake-meta" style="justify-content: flex-end; margin-top: auto;">
+              <button type="button" class="btn btn-add" data-action="add-to-cart" style="width: 100%;">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+        <article class="cake-card reveal" data-cake-id="premium-pistachio-cream-cup" data-name="Premium Pistachio Cream Cup" data-img="images/Grand Bakery_images/premium-pistachio-cream-cup.jpeg">
+          <div class="cake-media">
+            <button type="button" class="cake-image-btn" data-action="open-lightbox" aria-label="View Premium Pistachio Cream Cup details">
+              <img src="images/Grand Bakery_images/premium-pistachio-cream-cup.jpeg" alt="Premium Pistachio Cream Cup" class="cake-photo" loading="lazy">
+            </button>
+          </div>
+          <div class="cake-info">
+            <h3 class="cake-name">Premium Pistachio Cream Cup</h3>
+            <p class="cake-tagline">Premium dessert cup layered with pistachio and white cream.</p>
+            <div class="cake-meta" style="justify-content: flex-end; margin-top: auto;">
+              <button type="button" class="btn btn-add" data-action="add-to-cart" style="width: 100%;">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+        <article class="cake-card reveal" data-cake-id="mango-custard-dessert-cup" data-name="Mango Custard Dessert Cup" data-img="images/Grand Bakery_images/mango-custard-dessert-cup.jpeg">
+          <div class="cake-media">
+            <button type="button" class="cake-image-btn" data-action="open-lightbox" aria-label="View Mango Custard Dessert Cup details">
+              <img src="images/Grand Bakery_images/mango-custard-dessert-cup.jpeg" alt="Mango Custard Dessert Cup" class="cake-photo" loading="lazy">
+            </button>
+          </div>
+          <div class="cake-info">
+            <h3 class="cake-name">Mango Custard Dessert Cup</h3>
+            <p class="cake-tagline">Yellow custard dessert cup topped with fresh mango pieces.</p>
+            <div class="cake-meta" style="justify-content: flex-end; margin-top: auto;">
+              <button type="button" class="btn btn-add" data-action="add-to-cart" style="width: 100%;">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+        <article class="cake-card reveal" data-cake-id="jungle-safari-baby-shower-cake" data-name="Jungle Safari Baby Shower Cake" data-img="images/Grand Bakery_images/jungle-safari-baby-shower-cake.jpeg">
+          <div class="cake-media">
+            <button type="button" class="cake-image-btn" data-action="open-lightbox" aria-label="View Jungle Safari Baby Shower Cake details">
+              <img src="images/Grand Bakery_images/jungle-safari-baby-shower-cake.jpeg" alt="Jungle Safari Baby Shower Cake" class="cake-photo" loading="lazy">
+            </button>
+          </div>
+          <div class="cake-info">
+            <h3 class="cake-name">Jungle Safari Baby Shower Cake</h3>
+            <p class="cake-tagline">Two-tier green jungle-themed cake with animal decorations.</p>
+            <div class="cake-meta" style="justify-content: flex-end; margin-top: auto;">
+              <button type="button" class="btn btn-add" data-action="add-to-cart" style="width: 100%;">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+        <article class="cake-card reveal" data-cake-id="pistachio-tres-leches-cake" data-name="Pistachio Tres Leches Cake" data-img="images/Grand Bakery_images/pistachio-tres-leches-cake.jpeg">
+          <div class="cake-media">
+            <button type="button" class="cake-image-btn" data-action="open-lightbox" aria-label="View Pistachio Tres Leches Cake details">
+              <img src="images/Grand Bakery_images/pistachio-tres-leches-cake.jpeg" alt="Pistachio Tres Leches Cake" class="cake-photo" loading="lazy">
+            </button>
+          </div>
+          <div class="cake-info">
+            <h3 class="cake-name">Pistachio Tres Leches Cake</h3>
+            <p class="cake-tagline">Slice of rich Tres Leches cake topped with cream and pistachios.</p>
+            <div class="cake-meta" style="justify-content: flex-end; margin-top: auto;">
+              <button type="button" class="btn btn-add" data-action="add-to-cart" style="width: 100%;">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SPECIALITIES ============ -->
+  <section class="specialities" id="specialities">
+    <div class="container">
+      <p class="section-eyebrow reveal">Why Grand Bakery</p>
+      <h2 class="section-title reveal">Our Specialities</h2>
+
+      <div class="spec-grid">
+        <div class="spec-card reveal">
+          <span class="spec-icon" aria-hidden="true">🔥</span>
+          <h3>Made-to-Order Kunafa</h3>
+          <p>Every kunafa cup is layered fresh — never sitting around, always made close to your order.</p>
+        </div>
+        <div class="spec-card reveal">
+          <span class="spec-icon" aria-hidden="true">🍓</span>
+          <h3>Real Fruit Desserts</h3>
+          <p>Mango, strawberry and more — we use real, fresh fruit, not flavouring.</p>
+        </div>
+        <div class="spec-card reveal">
+          <span class="spec-icon" aria-hidden="true">🎂</span>
+          <h3>Custom Celebration Cakes</h3>
+          <p>Birthdays, anniversaries, baby showers — tell us the theme and we'll design the cake.</p>
+        </div>
+        <div class="spec-card reveal">
+          <span class="spec-icon" aria-hidden="true">💬</span>
+          <h3>Order on WhatsApp</h3>
+          <p>Skip the queue — message us your order and pick it up when it's ready.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CREATIVE CENTERED CAKE SHOWCASE ============ -->
+  <section class="lookbook" id="lookbook">
+    <div class="lookbook__bg-decor" aria-hidden="true">
+      <span class="lookbook__bg-text">GRAND BAKERY</span>
+      <div class="lookbook__floating-particle particle-1">✨</div>
+      <div class="lookbook__floating-particle particle-2">🌸</div>
+      <div class="lookbook__floating-particle particle-3">✨</div>
+      <div class="lookbook__floating-particle particle-4">👑</div>
+    </div>
+
+    <div class="container">
+      <!-- Section Header -->
+      <div class="lookbook__header text-center reveal">
+        <h2 class="section-title">The Art Behind Every Cake</h2>
+        <p class="section-sub">Discover the craftsmanship, details, and passion behind every Grand Bakery masterpiece.</p>
+      </div>
+
+      <!-- Main Showcase Composition: Centered Cake + Dynamic Side Popovers Outside Cake -->
+      <div class="showcase showcase--centered reveal">
+        <div class="showcase__spotlight" aria-hidden="true"></div>
+        
+        <div class="showcase__cake-container">
+          <!-- Image + hotspot pins share this positioning frame, sized to the image only,
+               so hotspot percentages never shift when the mobile card below changes height. -->
+          <div class="showcase__cake-media" id="lookbookFrame">
+            <img src="images/image_2.png" alt="Grand Bakery signature white and gold wedding cake" class="showcase__cake-img">
+
+            <!-- Hotspot 01 (Floral Crown - top left/center) -->
+            <button type="button" class="showcase__hotspot is-active" style="left: 48%; top: 14%;" data-index="0" data-num="01" data-title="Handcrafted Floral Artistry" data-desc="Intricately handcrafted floral decorations that bring natural elegance and artistic beauty to every celebration." data-icon="🌸" data-align="left-side" aria-label="01: Handcrafted Floral Artistry">
+              <span class="hotspot-pin">01</span>
+              <span class="hotspot-ring"></span>
+            </button>
+
+            <!-- Hotspot 02 (Gold Lace - upper right) -->
+            <button type="button" class="showcase__hotspot" style="left: 68%; top: 36%;" data-index="1" data-num="02" data-title="Elegant Gold Detailing" data-desc="Delicate gold accents and premium finishing touches designed to create a refined and luxurious appearance." data-icon="✨" data-align="right-side" aria-label="02: Elegant Gold Detailing">
+              <span class="hotspot-pin">02</span>
+              <span class="hotspot-ring"></span>
+            </button>
+
+            <!-- Hotspot 03 (Multi-tier - lower left) -->
+            <button type="button" class="showcase__hotspot" style="left: 28%; top: 58%;" data-index="2" data-num="03" data-title="Multi-Tier Celebration Design" data-desc="Beautifully structured multiple tiers crafted to make weddings and special celebrations truly unforgettable." data-icon="🏛️" data-align="left-side" aria-label="03: Multi-Tier Celebration Design">
+              <span class="hotspot-pin">03</span>
+              <span class="hotspot-ring"></span>
+            </button>
+
+            <!-- Hotspot 04 (Pedestal Base - bottom right) -->
+            <button type="button" class="showcase__hotspot" style="left: 64%; top: 78%;" data-index="3" data-num="04" data-title="Signature Luxury Finish" data-desc="Every final detail is carefully refined to deliver the premium craftsmanship and signature elegance of Grand Bakery." data-icon="👑" data-align="right-side" aria-label="04: Signature Luxury Finish">
+              <span class="hotspot-pin">04</span>
+              <span class="hotspot-ring"></span>
+            </button>
+
+            <!-- Dynamic Side Popover Card (Outside cake boundary) -->
+            <div class="hotspot-popover side-left" id="hotspotPopover">
+              <div class="popover-connector"></div>
+              <div class="popover-content">
+                <div class="popover-header">
+                  <span class="popover-num" id="popoverNum">01</span>
+                  <h3 class="popover-title" id="popoverTitle">Handcrafted Floral Artistry</h3>
+                  <span class="popover-icon" id="popoverIcon">🌸</span>
+                </div>
+                <p class="popover-desc" id="popoverDesc">Intricately handcrafted floral decorations that bring natural elegance and artistic beauty to every celebration.</p>
+                <div class="popover-timer-track">
+                  <div class="popover-timer-fill" id="popoverTimerFill"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Mobile Active Detail Card (anchored below cake for small screens) -->
+      <div class="mobile-showcase-card" id="mobileShowcaseCard">
+        <div class="mobile-card-header">
+          <span class="mobile-card-num" id="mobileCardNum">01</span>
+          <h3 class="mobile-card-title" id="mobileCardTitle">Handcrafted Floral Artistry</h3>
+          <span class="mobile-card-icon" id="mobileCardIcon">🌸</span>
+        </div>
+        <p class="mobile-card-desc" id="mobileCardDesc">Intricately handcrafted floral decorations that bring natural elegance and artistic beauty to every celebration.</p>
+        <div class="mobile-timer-track">
+          <div class="mobile-timer-fill" id="mobileTimerFill"></div>
+        </div>
+      </div>
+    </div>
+      </div>
+
+
+    </div>
+  </section>
+
+  <!-- ============ PERFECT MINIMALIST WHATSAPP CTA SECTION ============ -->
+  <section class="wa-cta-section" id="call-us" aria-label="Order on WhatsApp">
+    <div class="container">
+      <div class="wa-cta-card">
+        
+        <!-- Left Visual Image Frame -->
+        <div class="wa-cta-visual reveal">
+          <img src="images/bakery_cta_showcase.png" alt="Grand Bakery Gourmet Showcase" class="wa-cta-img">
+        </div>
+
+        <!-- Right Content & WhatsApp Button Only -->
+        <div class="wa-cta-content reveal">
+          <span class="wa-cta-badge">✨ PUDUCHERRY'S HERITAGE BAKERY SINCE 1963</span>
+          <h2 class="wa-cta-title">Craving Fresh Dessert Cups or Custom Cakes?</h2>
+          <p class="wa-cta-desc">Message us directly on WhatsApp to place your order or discuss custom cake designs with instant pickup confirmation across Puducherry.</p>
+          
+          <a href="https://wa.me/919597310500?text=Hi%20Grand%20Bakery%2C%20I%20want%20to%20place%20an%20order!" target="_blank" rel="noopener" class="btn-wa-hero">
+            <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.6-.8-1.8-.9-.2-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.5.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.4.1-.2 0-.4 0-.5C11 9.2 10.5 8 10.3 7.5c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-1 1-1 2.3 0 1.4 1 2.7 1.1 2.9.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.6-.7 1.9-1.3.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.6-.3z"/><path fill="currentColor" d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.7 1.5 5.3L2 22l4.8-1.5C8.4 21.5 10.1 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.7 0-3.4-.5-4.8-1.4l-.3-.2-3.2 1 1-3.1-.2-.3C3.6 15 3 13.5 3 12c0-5 4-9 9-9s9 4 9 9-4 9-9 9z"/></svg>
+            <div class="wa-btn-text">
+              <span class="wa-btn-label">Order Now</span>
+              <span class="wa-btn-num">+91 95973 10500</span>
+            </div>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="testimonials__header text-center reveal">
+        <p class="section-eyebrow">Love &amp; Reviews</p>
+        <h2 class="section-title">What Our Customers Say</h2>
+        <p class="section-sub text-center" style="margin-left: auto; margin-right: auto;">Celebrating over 50 years of sweet memories in Puducherry. Here is why our beloved patrons keep choosing Grand Bakery for every special occasion.</p>
+      </div>
+
+      <div class="testimonials__grid">
+        <article class="testimonial-card reveal">
+          <div class="testimonial-card__stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="testimonial-card__quote">"Grand Bakery crafted our 3-tier custom wedding cake and it was absolutely magnificent! The Lotus Biscoff flavor was heavenly and every guest praised the freshness."</p>
+          <div class="testimonial-card__author">
+            <div class="testimonial-avatar">AR</div>
+            <div class="testimonial-info">
+              <strong>Anitha Radhakrishnan</strong>
+              <span>Lawspet Branch • Verified Customer</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="testimonial-card reveal">
+          <div class="testimonial-card__stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="testimonial-card__quote">"Their made-to-order Kunafa and Pistachio Tres Leches dessert cups are hands down the best in Puducherry. Warm, crispy, and ordering on WhatsApp makes pickup super quick!"</p>
+          <div class="testimonial-card__author">
+            <div class="testimonial-avatar">VK</div>
+            <div class="testimonial-info">
+              <strong>Dr. Venkatesh Kumar</strong>
+              <span>Mission Street Branch • Regular Patron</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="testimonial-card reveal">
+          <div class="testimonial-card__stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="testimonial-card__quote">"We've been ordering birthday cakes from Grand Bakery since my childhood. 30 years later, the rich flavor, softness, and craftsmanship remain unmatched!"</p>
+          <div class="testimonial-card__author">
+            <div class="testimonial-avatar">PR</div>
+            <div class="testimonial-info">
+              <strong>Priya &amp; Rajesh</strong>
+              <span>Bussy Street Branch • 25+ Years Customer</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="testimonial-card reveal">
+          <div class="testimonial-card__stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="testimonial-card__quote">"Top-tier bakery! The fruit dessert cups and caramel almond cake are always fresh out of the oven. Truly a Puducherry legacy that never fails to delight."</p>
+          <div class="testimonial-card__author">
+            <div class="testimonial-avatar">MI</div>
+            <div class="testimonial-info">
+              <strong>Mohamed Imran</strong>
+              <span>Kamaraj Salai Branch • Food Enthusiast</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FIND US NEAR YOU (LOCATIONS) ============ -->
+  <section class="locations" id="locations">
+    <div class="container">
+      <p class="section-eyebrow reveal">Visit Us</p>
+      <h2 class="section-title reveal">Find Us Near You</h2>
+      <p class="section-sub reveal">Visit your nearest Grand Bakery and discover freshly baked favourites, celebration cakes, and more.</p>
+
+      <div class="locations__layout">
+
+        <div class="locations__map-panel reveal">
+          <iframe
+            id="locationsMap"
+            class="locations__map"
+            src="https://www.google.com/maps?q=11.9447158,79.8087018&z=15&output=embed"
+            title="Map showing the selected Grand Bakery branch"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+
+        <div class="locations__cards">
+
+          <article class="location-card is-active reveal" data-lat="11.9447158" data-lng="79.8087018" tabindex="0" role="button" aria-pressed="true" aria-label="Select Lawspet branch on the map">
+            <span class="location-card__pin" aria-hidden="true">📍</span>
+            <div class="location-card__body">
+              <h3 class="location-card__name">Lawspet</h3>
+              <p class="location-card__address">234, Lawspet Main Road, Pakkamudayanpet, Lawspet, Puducherry, 605008</p>
+              <div class="location-card__actions">
+                <a href="https://maps.app.goo.gl/yPtTyyQoFhPx3H3r7" target="_blank" rel="noopener" class="location-card__btn location-card__btn--view">View on Google Maps</a>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=11.9447158,79.8087018" target="_blank" rel="noopener" class="location-card__btn location-card__btn--dir">Get Directions</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="location-card reveal" data-lat="11.9365288" data-lng="79.8314289" tabindex="0" role="button" aria-pressed="false" aria-label="Select Mission Street branch on the map">
+            <span class="location-card__pin" aria-hidden="true">📍</span>
+            <div class="location-card__body">
+              <h3 class="location-card__name">Mission Street</h3>
+              <p class="location-card__address">No.135, Mission St, opp. to Chetty Koil, Heritage Town, Puducherry, 605001</p>
+              <div class="location-card__actions">
+                <a href="https://maps.app.goo.gl/mUiVp4XkiGg4X3Yc6" target="_blank" rel="noopener" class="location-card__btn location-card__btn--view">View on Google Maps</a>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=11.9365288,79.8314289" target="_blank" rel="noopener" class="location-card__btn location-card__btn--dir">Get Directions</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="location-card reveal" data-lat="11.9287226" data-lng="79.8308519" tabindex="0" role="button" aria-pressed="false" aria-label="Select Bussy Street branch on the map">
+            <span class="location-card__pin" aria-hidden="true">📍</span>
+            <div class="location-card__body">
+              <h3 class="location-card__name">Bussy Street</h3>
+              <p class="location-card__address">No.45, Bussy St, next to Bank Of India, MG Road Area, Puducherry, 605001</p>
+              <div class="location-card__actions">
+                <a href="https://maps.app.goo.gl/KXoQbajp2gWfmH5b6" target="_blank" rel="noopener" class="location-card__btn location-card__btn--view">View on Google Maps</a>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=11.9287226,79.8308519" target="_blank" rel="noopener" class="location-card__btn location-card__btn--dir">Get Directions</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="location-card reveal" data-lat="11.93715" data-lng="79.8242723" tabindex="0" role="button" aria-pressed="false" aria-label="Select Kamaraj Salai branch on the map">
+            <span class="location-card__pin" aria-hidden="true">📍</span>
+            <div class="location-card__body">
+              <h3 class="location-card__name">Kamaraj Salai</h3>
+              <p class="location-card__address">50, Kamaraj Salai, opp. to Raja Theatre Car Parking, Kumaraguru Pallam, Ilango Nagar, Puducherry, 605011</p>
+              <div class="location-card__actions">
+                <a href="https://maps.app.goo.gl/2Mc8TkMqUR8NvFP27" target="_blank" rel="noopener" class="location-card__btn location-card__btn--view">View on Google Maps</a>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=11.93715,79.8242723" target="_blank" rel="noopener" class="location-card__btn location-card__btn--dir">Get Directions</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer" id="contact">
+  <div class="container footer__inner">
+
+    <div class="footer__brand">
+      <img src="images/logo.png" alt="Grand Bakery crest" class="footer__logo">
+      <p class="footer__tagline">Celebrating 50 years of baking, one cup at a time.</p>
+      <a href="https://wa.me/919597310500" target="_blank" rel="noopener" class="btn btn-gold btn-sm">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.6-.8-1.8-.9-.2-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.5.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.4.1-.2 0-.4 0-.5C11 9.2 10.5 8 10.3 7.5c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-1 1-1 2.3 0 1.4 1 2.7 1.1 2.9.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.6-.7 1.9-1.3.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.6-.3z"/><path fill="currentColor" d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.7 1.5 5.3L2 22l4.8-1.5C8.4 21.5 10.1 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.7 0-3.4-.5-4.8-1.4l-.3-.2-3.2 1 1-3.1-.2-.3C3.6 15 3 13.5 3 12c0-5 4-9 9-9s9 4 9 9-4 9-9 9z"/></svg>
+        Chat With Us
+      </a>
+    </div>
+
+    <div class="footer__col">
+      <h4>Quick Links</h4>
+      <a href="#home">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#specialities">Specialities</a>
+      <a href="#locations">Branches</a>
+      <a href="#about">About Us</a>
+    </div>
+
+    <div class="footer__col">
+      <h4>Our Branches</h4>
+      <a href="tel:04132256611">Lawspet — 0413 2256611</a>
+      <a href="tel:04132212419">Kamaraj Salai — 0413 2212419</a>
+      <a href="tel:04132337174">Mission Street — 0413 2337174</a>
+      <a href="tel:04132336224">Bussy Street — 0413 2336224</a>
+    </div>
+
+    <div class="footer__col">
+      <h4>Contact</h4>
+      <a href="https://wa.me/919597310500" target="_blank" rel="noopener">WhatsApp: +91 95973 10500</a>
+      <p class="footer__note">Orders placed after 6 PM will be prepared for next-day pickup.</p>
+    </div>
+
+  </div>
+
+  <div class="footer__bottom">
+    <p>&copy; <span id="year"></span> Grand Bakery, Puducherry. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- ============ CART DRAWER ============ -->
+<div class="overlay" id="overlay"></div>
+
+<aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-label="Shopping cart" aria-hidden="true">
+  <div class="cart-drawer__header">
+    <h2>Your Cart</h2>
+    <button type="button" class="icon-btn" id="cartClose" aria-label="Close cart">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7l-1.4-1.4L9.2 12 2.9 5.7l1.4-1.4L10.6 10.6l6.3-6.3z"/></svg>
+    </button>
+  </div>
+
+  <div class="cart-drawer__items" id="cartItems">
+    <p class="cart-empty" id="cartEmpty">Your cart is empty. Add something delicious!</p>
+  </div>
+
+  <div class="cart-drawer__footer">
+    <button type="button" class="btn btn-whatsapp btn-block" id="checkoutBtn" disabled>
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.6-.8-1.8-.9-.2-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.5.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.4.1-.2 0-.4 0-.5C11 9.2 10.5 8 10.3 7.5c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-1 1-1 2.3 0 1.4 1 2.7 1.1 2.9.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.6-.7 1.9-1.3.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.6-.3z"/><path fill="currentColor" d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.7 1.5 5.3L2 22l4.8-1.5C8.4 21.5 10.1 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.7 0-3.4-.5-4.8-1.4l-.3-.2-3.2 1 1-3.1-.2-.3C3.6 15 3 13.5 3 12c0-5 4-9 9-9s9 4 9 9-4 9-9 9z"/></svg>
+      Checkout on WhatsApp
+    </button>
+  </div>
+</aside>
+
+<!-- ============ LIGHTBOX ============ -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview" aria-hidden="true">
+  <button type="button" class="icon-btn lightbox__close" id="lightboxClose" aria-label="Close preview">
+    <svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><path fill="currentColor" d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7l-1.4-1.4L9.2 12 2.9 5.7l1.4-1.4L10.6 10.6l6.3-6.3z"/></svg>
+  </button>
+  <button type="button" class="icon-btn lightbox__prev" id="lightboxPrev" aria-label="Previous image">
+    <svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path fill="currentColor" d="M15.4 16.6 10.8 12l4.6-4.6L14 6l-6 6 6 6z"/></svg>
+  </button>
+  <button type="button" class="icon-btn lightbox__next" id="lightboxNext" aria-label="Next image">
+    <svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path fill="currentColor" d="M8.6 16.6 13.2 12 8.6 7.4 10 6l6 6-6 6z"/></svg>
+  </button>
+  <div class="lightbox__content">
+    <img src="" alt="" id="lightboxImg">
+  </div>
+</div>
+
+<!-- ============ TOAST ============ -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
+
