@@ -915,7 +915,6 @@ button:focus-visible,
   object-fit: cover !important;
   display: block !important;
   transition: transform 0.5s ease;
-  /* filter: contrast(1.12) saturate(1.2) brightness(1.05) drop-shadow(0 2px 4px rgba(0,0,0,0.1)); */
 }
 
 .cake-image-btn:hover .cake-photo,
