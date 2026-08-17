@@ -1674,6 +1674,18 @@ button:focus-visible,
   .location-card__btn { min-width: 100%; }
 }
 
+@media (max-width: 340px) {
+  :root { --nav-h: 90px; }
+  .nav__logo img { width: 75px; height: 75px; }
+  .nav__logo-text strong { font-size: 1.05rem; }
+  .nav__logo-text em { font-size: 0.8rem; }
+  .nav__inner { padding: 0 2%; gap: 6px; }
+  .nav__logo { gap: 6px; }
+  .nav__actions { gap: 4px; }
+  .nav__cart { width: 36px; height: 36px; }
+  .nav__hamburger { width: 36px; height: 36px; }
+}
+
 /* ===================================================================
    CREATIVE CENTERED CAKE SHOWCASE
    =================================================================== */
