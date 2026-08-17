@@ -90,6 +90,7 @@ button:focus-visible,
   white-space: nowrap;
 }
 .btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0) scale(0.97); }
 .btn-gold {
   background: linear-gradient(135deg, var(--gold-light), var(--gold));
   color: var(--maroon-dark);
@@ -118,9 +119,12 @@ button:focus-visible,
   background: #20BA56;
   box-shadow: 0 6px 16px rgba(37, 211, 102, 0.4);
 }
+.btn-whatsapp:active { background: #1CA652; }
 .btn-sm { padding: 9px 18px; font-size: 0.85rem; }
 .btn-block { width: 100%; }
-.btn[disabled] { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+.btn[disabled],
+.btn[disabled]:hover,
+.btn[disabled]:active { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
 
 .icon-btn {
   display: inline-flex;
@@ -130,9 +134,10 @@ button:focus-visible,
   height: 40px;
   border-radius: 50%;
   color: var(--maroon);
-  transition: background var(--transition);
+  transition: background var(--transition), transform var(--transition);
 }
 .icon-btn:hover { background: var(--cream); }
+.icon-btn:active { transform: scale(0.92); }
 
 /* ---------- Section headings ---------- */
 .section-eyebrow {
@@ -1583,21 +1588,17 @@ button:focus-visible,
   .locations__map { min-height: 340px; }
 }
 
-@media (max-width: 860px) {
-  :root { --nav-h: 68px; }
+/* Nav switches to the hamburger/dropdown layout well above the general
+   tablet breakpoint below — with 8 links plus the crest logo, the desktop
+   row runs out of room anywhere under ~1180px and was pushing the cart
+   icon off the edge of the viewport. */
+@media (max-width: 1180px) {
+  :root { --nav-h: 120px; }
 
-  .hero--creme { padding: 32px 20px 90px; }
-  .hero__container { grid-template-columns: 1fr; gap: 40px; }
-  .hero__slide-grid { grid-template-columns: 1fr; text-align: center; gap: 32px; }
-  .hero__left-content { align-items: center; max-width: 100%; }
-  .hero__left-actions { align-items: center; }
-  .hero__center-display { order: -1; }
-  .hero__right-content { align-items: center; }
-  .hero__flavors { text-align: center; }
-  .hero__flavors-row { justify-content: center; }
-  .hero__consultation-card { max-width: 420px; }
-  .hero__arrows { right: 16px; bottom: 16px; }
-  .hero__annotation-badge { position: static; margin-top: 14px; max-width: 320px; }
+  .nav__logo img { width: 120px; height: 120px; }
+  .nav__logo { gap: 10px; }
+  .nav__logo-text strong { font-size: 1.3rem; }
+  .nav__logo-text em { font-size: 1rem; }
 
   .nav__links {
     position: fixed;
@@ -1618,6 +1619,21 @@ button:focus-visible,
   .nav__links.is-open { transform: translateY(0); opacity: 1; visibility: visible; }
   .nav__links a { padding: 14px 0; border-bottom: 1px solid rgba(126,21,34,0.08); }
   .nav__hamburger { display: flex; }
+}
+
+@media (max-width: 860px) {
+  .hero--creme { padding: 32px 20px 90px; }
+  .hero__container { grid-template-columns: 1fr; gap: 40px; }
+  .hero__slide-grid { grid-template-columns: 1fr; text-align: center; gap: 32px; }
+  .hero__left-content { align-items: center; max-width: 100%; }
+  .hero__left-actions { align-items: center; }
+  .hero__center-display { order: -1; }
+  .hero__right-content { align-items: center; }
+  .hero__flavors { text-align: center; }
+  .hero__flavors-row { justify-content: center; }
+  .hero__consultation-card { max-width: 420px; }
+  .hero__arrows { right: 16px; bottom: 16px; }
+  .hero__annotation-badge { position: static; margin-top: 14px; max-width: 320px; }
 
   .about { padding: 60px 0; }
   .about__content .section-eyebrow,
@@ -1628,6 +1644,11 @@ button:focus-visible,
 
 @media (max-width: 640px) {
   .topbar__whatsapp-text { display: none; }
+
+  .nav__logo img { width: 100px; height: 100px; }
+  .nav__logo-text strong { font-size: 1.2rem; }
+  .nav__logo-text em { font-size: 0.95rem; }
+  .nav__inner { padding: 0 3.5%; gap: 10px; }
 
   .hero__bg-text { font-size: clamp(3rem, 16vw, 6rem); }
   .hero__flavors-label { display: none; }
@@ -2256,7 +2277,7 @@ button:focus-visible,
   align-items: center;
   justify-content: center;
   box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
-  z-index: 1000;
+  z-index: 40; /* stays below .overlay (90) so the cart drawer and lightbox naturally cover it instead of floating on top of their content/buttons */
   transition: all 0.3s ease;
   animation: pulse-wa 2s infinite;
 }
