@@ -1,0 +1,1056 @@
+/* ===================================================================
+   Grand Bakery — Christmas Seasonal Theme (Dec 1 – Dec 31)
+   Strictly scoped under html.theme-christmas so Jan 1 – Nov 30
+   renders 100% identical to the original design.
+   =================================================================== */
+
+html.theme-christmas {
+  --nav-h: 146px;
+  --xmas-pine: #0f3d26;
+  --xmas-pine-mid: #165b33;
+  --xmas-pine-bright: #1f7a46;
+  --xmas-berry: #b81d2a;
+  --xmas-snow: #fffdf8;
+  --xmas-frost: rgba(255, 253, 248, 0.88);
+  --xmas-gold-glow: rgba(231, 203, 132, 0.55);
+}
+
+/* ---------- Snowfall Canvas Overlay ---------- */
+.xmas-snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 45;
+  display: block;
+}
+
+/* ---------- Topbar Festive Upgrade ---------- */
+html.theme-christmas .topbar {
+  background: linear-gradient(90deg, #2d060b 0%, #0f3a24 50%, #2d060b 100%);
+  border-bottom: 1px solid rgba(231, 203, 132, 0.35);
+}
+
+html.theme-christmas .topbar__item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.xmas-countdown-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(231, 203, 132, 0.16);
+  border: 1px solid rgba(231, 203, 132, 0.45);
+  color: var(--gold-light);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ---------- Navbar & Fairy String Lights ---------- */
+html.theme-christmas .nav {
+  background: linear-gradient(180deg, #fffdf8 0%, #fbf3e4 100%);
+  border-bottom: 1px solid rgba(22, 91, 51, 0.15);
+  overflow: visible;
+}
+
+html.theme-christmas .nav__logo {
+  position: relative;
+  overflow: visible !important;
+}
+
+.xmas-logo-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.xmas-santa-hat {
+  position: absolute;
+  top: 2px;
+  right: 14px;
+  width: 44px;
+  height: 36px;
+  transform: rotate(16deg);
+  pointer-events: none;
+  z-index: 4;
+  filter: drop-shadow(0 3px 6px rgba(43, 10, 6, 0.25));
+}
+
+.xmas-holly-accent {
+  position: absolute;
+  bottom: 12px;
+  left: 6px;
+  width: 30px;
+  height: 30px;
+  pointer-events: none;
+  z-index: 4;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+html.theme-christmas .nav__links a::after {
+  background: linear-gradient(90deg, var(--xmas-berry), var(--gold), var(--xmas-pine-mid));
+}
+
+/* Twinkling Fairy String Lights hanging neatly below navbar */
+.xmas-lights {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 0 12px;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.xmas-lights::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -10px;
+  right: -10px;
+  height: 7px;
+  border-bottom: 2px solid #124229;
+  border-radius: 50%;
+  opacity: 0.78;
+}
+
+.xmas-bulb {
+  position: relative;
+  width: 9px;
+  height: 13px;
+  margin-top: 4px;
+  border-radius: 50% 50% 55% 55%;
+  flex-shrink: 0;
+  animation: xmasTwinkle 2.4s ease-in-out infinite;
+}
+
+.xmas-bulb::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 5px;
+  height: 4px;
+  border-radius: 2px 2px 0 0;
+  background: #143f27;
+}
+
+.xmas-bulb--gold {
+  background: radial-gradient(circle at 35% 30%, #fffbe6, #f5c95c 65%, #b8841e 100%);
+  box-shadow: 0 0 10px rgba(245, 201, 92, 0.85), 0 3px 14px rgba(245, 201, 92, 0.5);
+}
+
+.xmas-bulb--red {
+  background: radial-gradient(circle at 35% 30%, #ffd6da, #ef3340 65%, #990f1b 100%);
+  box-shadow: 0 0 10px rgba(239, 51, 64, 0.85), 0 3px 14px rgba(239, 51, 64, 0.45);
+  animation-delay: 0.6s;
+}
+
+.xmas-bulb--green {
+  background: radial-gradient(circle at 35% 30%, #d4ffe7, #24b468 65%, #0d6636 100%);
+  box-shadow: 0 0 10px rgba(36, 180, 104, 0.8), 0 3px 14px rgba(36, 180, 104, 0.45);
+  animation-delay: 1.2s;
+}
+
+.xmas-bulb--frost {
+  background: radial-gradient(circle at 35% 30%, #ffffff, #fff2d6 65%, #d6b67c 100%);
+  box-shadow: 0 0 10px rgba(255, 245, 224, 0.9), 0 3px 14px rgba(255, 245, 224, 0.55);
+  animation-delay: 1.8s;
+}
+
+@keyframes xmasTwinkle {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.52;
+    transform: scale(0.92);
+  }
+}
+
+/* Ensure mobile dropdown sits cleanly above fairy lights */
+@media (max-width: 1180px) {
+  html.theme-christmas .nav__links {
+    z-index: 65;
+  }
+}
+
+/* ---------- Hero Festive Luxury Transformation ---------- */
+html.theme-christmas .hero--creme {
+  padding-top: clamp(92px, 9.5vw, 128px);
+  background:
+    radial-gradient(circle at 18% 22%, rgba(231, 203, 132, 0.14) 0%, transparent 40%),
+    radial-gradient(circle at 84% 75%, rgba(22, 91, 51, 0.35) 0%, transparent 48%),
+    radial-gradient(ellipse at 50% 40%, #4e0912 0%, #240409 55%, #0d2217 100%);
+}
+
+/* Ambient Hero Holiday Garland, Sparkles & Bokeh */
+.xmas-hero-decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.xmas-hero-garland {
+  position: absolute;
+  top: clamp(-74px, -5.2vw, -46px);
+  left: 0;
+  right: 0;
+  height: clamp(165px, 17vw, 230px);
+  background-image: url('../images/christmas-garland.png');
+  background-repeat: repeat-x;
+  background-position: top center;
+  background-size: clamp(360px, 38vw, 540px) auto;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.55));
+  pointer-events: none;
+}
+
+.xmas-bokeh {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 232, 168, 0.45) 0%, rgba(201, 162, 74, 0.12) 55%, transparent 72%);
+  animation: xmasBokehFloat 7s ease-in-out infinite alternate;
+}
+
+.xmas-bokeh--1 { width: 120px; height: 120px; top: 14%; left: 26%; animation-delay: 0s; }
+.xmas-bokeh--2 { width: 80px; height: 80px; top: 68%; left: 16%; animation-delay: 1.5s; }
+.xmas-bokeh--3 { width: 140px; height: 140px; top: 22%; right: 24%; animation-delay: 2.8s; }
+.xmas-bokeh--4 { width: 70px; height: 70px; bottom: 18%; right: 32%; animation-delay: 4s; }
+
+@keyframes xmasBokehFloat {
+  0% { transform: translateY(0) scale(0.95); opacity: 0.35; }
+  100% { transform: translateY(-14px) scale(1.08); opacity: 0.75; }
+}
+
+.xmas-hero-season-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(22, 91, 51, 0.72), rgba(15, 61, 38, 0.85));
+  border: 1px solid rgba(231, 203, 132, 0.55);
+  color: #fff8e7;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+html.theme-christmas .hero__slide-badge {
+  background: linear-gradient(135deg, rgba(184, 29, 42, 0.35), rgba(201, 162, 74, 0.2));
+  border-color: rgba(231, 203, 132, 0.5);
+}
+
+html.theme-christmas .hero__center-image-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(231, 203, 132, 0.28) 0%, transparent 70%);
+  z-index: -1;
+  filter: blur(18px);
+}
+
+html.theme-christmas .hero__annotation-badge {
+  background: rgba(16, 36, 25, 0.82);
+  border-color: rgba(231, 203, 132, 0.55);
+}
+
+html.theme-christmas .hero__consultation-card {
+  position: relative;
+  background: linear-gradient(145deg, rgba(38, 7, 12, 0.86), rgba(14, 46, 30, 0.88));
+  border: 1.5px solid rgba(231, 203, 132, 0.55);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5), 0 0 25px rgba(231, 203, 132, 0.14);
+}
+
+.xmas-consult-ribbon {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 4px;
+}
+
+/* ---------- About Section Festive Touches ---------- */
+html.theme-christmas .about {
+  position: relative;
+  padding-bottom: 120px;
+  background:
+    radial-gradient(circle at 14% 25%, rgba(231, 203, 132, 0.2) 0%, transparent 40%),
+    radial-gradient(circle at 86% 20%, rgba(22, 91, 51, 0.08) 0%, transparent 42%),
+    linear-gradient(180deg, #fffdf8 0%, #fbf3e4 78%, #f4f7fb 100%);
+  overflow: hidden;
+}
+
+.xmas-about-decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.xmas-about-pine-tl {
+  position: absolute;
+  top: -34px;
+  left: -40px;
+  width: clamp(280px, 32vw, 440px);
+  height: auto;
+  pointer-events: none;
+  z-index: 2;
+  transform: rotate(-10deg);
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.2));
+}
+
+.xmas-about-pine-tr {
+  position: absolute;
+  top: -34px;
+  right: -40px;
+  width: clamp(290px, 34vw, 460px);
+  height: auto;
+  pointer-events: none;
+  z-index: 2;
+  transform: scaleX(-1) rotate(-10deg);
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.2));
+}
+
+.xmas-about-hang-bauble {
+  position: absolute;
+  height: auto;
+  pointer-events: none;
+  z-index: 2;
+  filter: drop-shadow(0 6px 12px rgba(43, 10, 6, 0.24));
+}
+
+.xmas-about-hang-bauble--1 {
+  top: 48px;
+  right: clamp(58px, 6vw, 90px);
+  width: clamp(36px, 3.8vw, 52px);
+}
+
+.xmas-about-hang-bauble--2 {
+  top: 72px;
+  right: clamp(20px, 2.2vw, 34px);
+  width: clamp(30px, 3.2vw, 44px);
+}
+
+.xmas-about-flake {
+  position: absolute;
+  height: auto;
+  opacity: 0.22;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.xmas-about-flake--1 {
+  top: 32px;
+  left: 62%;
+  width: 58px;
+}
+
+.xmas-about-flake--2 {
+  bottom: 92px;
+  right: 22%;
+  width: 72px;
+}
+
+.xmas-about-bow-tl {
+  position: absolute;
+  top: -28px;
+  left: -30px;
+  width: clamp(105px, 11vw, 138px);
+  height: auto;
+  pointer-events: none;
+  z-index: 4;
+  transform: rotate(-18deg);
+  filter: drop-shadow(0 8px 16px rgba(43, 10, 6, 0.3));
+}
+
+.xmas-about-snowbank {
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  right: 0;
+  height: 92px;
+  background-image: url('../images/about-gifts/snow-bank.png');
+  background-repeat: repeat-x;
+  background-position: bottom center;
+  background-size: auto 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.xmas-about-gifts {
+  position: absolute;
+  bottom: 10px;
+  right: 2.5%;
+  width: clamp(165px, 18vw, 240px);
+  height: auto;
+  z-index: 3;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 16px rgba(43, 10, 6, 0.18));
+}
+
+.xmas-about-pinecones {
+  position: absolute;
+  bottom: 12px;
+  right: calc(2.5% + clamp(150px, 16vw, 210px));
+  width: clamp(68px, 7vw, 96px);
+  height: auto;
+  z-index: 4;
+  pointer-events: none;
+  transform: scaleX(-1);
+  filter: drop-shadow(0 5px 10px rgba(43, 10, 6, 0.2));
+}
+
+html.theme-christmas .about__inner {
+  position: relative;
+  z-index: 3;
+}
+
+html.theme-christmas .about__flourish {
+  color: var(--xmas-pine-mid);
+  opacity: 0.18;
+}
+
+html.theme-christmas .about__img--main {
+  border: 3px solid #fffdf8;
+  box-shadow: 0 0 28px rgba(231, 203, 132, 0.52), 0 18px 46px rgba(67, 10, 17, 0.22);
+}
+
+html.theme-christmas .about__logo-card {
+  border-color: #fff;
+  box-shadow: 0 16px 40px rgba(15, 61, 38, 0.18), 0 0 0 2px rgba(201, 162, 74, 0.45);
+}
+
+html.theme-christmas .about__badge {
+  background: linear-gradient(135deg, #f3d78e, #c9a24a);
+  box-shadow: 0 10px 26px rgba(15, 61, 38, 0.25), 0 0 0 3px rgba(22, 91, 51, 0.35);
+}
+
+.xmas-about-hat {
+  position: absolute;
+  top: -28px;
+  left: -10px;
+  width: 62px;
+  height: auto;
+  transform: rotate(-18deg);
+  pointer-events: none;
+  z-index: 4;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.25));
+}
+
+.xmas-about-badge-holly {
+  position: absolute;
+  bottom: -16px;
+  right: -34px;
+  width: 78px;
+  height: auto;
+  pointer-events: none;
+  z-index: 4;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.22));
+}
+
+.xmas-about-bauble {
+  position: absolute;
+  bottom: -18px;
+  right: -12px;
+  width: 54px;
+  height: auto;
+  transform: rotate(12deg);
+  pointer-events: none;
+  z-index: 5;
+  filter: drop-shadow(0 6px 12px rgba(43, 10, 6, 0.28));
+}
+
+.xmas-about-corner-holly {
+  position: absolute;
+  bottom: -18px;
+  right: 12px;
+  width: 74px;
+  height: auto;
+  transform: rotate(-16deg);
+  pointer-events: none;
+  z-index: 4;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+}
+
+html.theme-christmas .about__content .section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: #b81d2a;
+}
+
+html.theme-christmas .about__content .section-eyebrow::after {
+  content: '';
+  display: inline-block;
+  width: 68px;
+  height: 1.5px;
+  background: linear-gradient(90deg, #b81d2a, rgba(201, 162, 74, 0.4));
+}
+
+.xmas-about-highlight {
+  color: #b81d2a;
+}
+
+.xmas-title-holly {
+  display: inline-block;
+  width: 44px;
+  height: auto;
+  vertical-align: middle;
+  margin-left: 8px;
+}
+
+html.theme-christmas .about__quote {
+  position: relative;
+  display: inline-block;
+  color: #b81d2a;
+  padding-bottom: 8px;
+}
+
+html.theme-christmas .about__quote::after {
+  content: '';
+  position: absolute;
+  left: 4%;
+  right: 8%;
+  bottom: 0;
+  height: 4px;
+  border-top: 2px solid #b81d2a;
+  border-radius: 50%;
+  opacity: 0.75;
+}
+
+/* ---------- 50+ Years Ribbon Festive Band (Snow-Capped Cards) ---------- */
+html.theme-christmas .ribbon {
+  position: relative;
+  padding: 76px 0 88px;
+  background: #0f3a24 url('../images/Est,branch,rate_sec.png') center bottom / cover no-repeat;
+  border-top: 2px solid rgba(231, 203, 132, 0.45);
+  border-bottom: 2px solid rgba(231, 203, 132, 0.45);
+  overflow: hidden;
+}
+
+html.theme-christmas .ribbon__inner {
+  position: relative;
+  z-index: 2;
+}
+
+html.theme-christmas .ribbon__stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 215px));
+  justify-content: center;
+  gap: 26px;
+  max-width: 960px;
+  margin: 0 auto;
+  padding-top: 22px;
+}
+
+html.theme-christmas .ribbon .stat {
+  position: relative;
+  background: linear-gradient(180deg, #fffdf7 0%, #f9ebd0 100%);
+  border: 2px solid #e7cb84;
+  border-radius: 18px;
+  padding: 34px 16px 20px;
+  text-align: center;
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.42), inset 0 0 18px rgba(255, 255, 255, 0.85);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+html.theme-christmas .ribbon .stat:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 42px rgba(0, 0, 0, 0.5), 0 0 18px rgba(231, 203, 132, 0.35);
+}
+
+html.theme-christmas .ribbon .stat__num {
+  color: #7e1522;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+html.theme-christmas .ribbon .stat__label {
+  color: #4a342c;
+  font-weight: 600;
+  font-size: 0.88rem;
+  letter-spacing: 0.08em;
+  margin-top: 4px;
+}
+
+html.theme-christmas .ribbon .stat--est::before,
+html.theme-christmas .ribbon .stat--est::after {
+  content: '🌿';
+  position: absolute;
+  bottom: 24px;
+  font-size: 0.95rem;
+  opacity: 0.38;
+  pointer-events: none;
+}
+html.theme-christmas .ribbon .stat--est::before { left: 16px; transform: rotate(-28deg); }
+html.theme-christmas .ribbon .stat--est::after { right: 16px; transform: scaleX(-1) rotate(-28deg); }
+
+.xmas-card-snow {
+  position: absolute;
+  top: -15px;
+  left: -4px;
+  right: -4px;
+  height: 30px;
+  pointer-events: none;
+  z-index: 2;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.14));
+}
+
+.xmas-card-snow svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.xmas-stat-medallion {
+  position: absolute;
+  top: -34px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffffff, #f8e8c8);
+  border: 2px solid #e7cb84;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 4;
+}
+
+.xmas-stat-medallion svg {
+  width: 26px;
+  height: 26px;
+  display: block;
+}
+
+.xmas-stat-bow {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 22px;
+  pointer-events: none;
+  z-index: 5;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.28));
+}
+
+.xmas-stat-bow svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.xmas-ribbon-banner {
+  position: relative;
+  margin-top: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 26px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #8b1420 0%, #5b0912 100%);
+  border: 1.5px solid #e7cb84;
+  color: #fff8e7;
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
+}
+
+.xmas-banner-holly {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.xmas-banner-holly svg {
+  width: 100%;
+  height: 100%;
+}
+
+.xmas-banner-snow {
+  position: absolute;
+  top: -7px;
+  width: 44px;
+  height: 13px;
+  background: radial-gradient(circle at 30% 60%, #ffffff 55%, #e6eef7 100%);
+  border-radius: 12px 12px 6px 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  pointer-events: none;
+}
+.xmas-banner-snow--l { left: 16px; }
+.xmas-banner-snow--r { right: 16px; }
+
+/* ---------- Menu Section: Festive Tab & Cake Card Ribbons ---------- */
+html.theme-christmas .menu {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(22, 91, 51, 0.05) 0%, transparent 35%),
+    radial-gradient(circle at 88% 82%, rgba(184, 29, 42, 0.05) 0%, transparent 35%),
+    #fffbf5;
+}
+
+.menu-tab--festive {
+  border-color: var(--xmas-pine-mid) !important;
+  color: var(--xmas-pine) !important;
+  background: linear-gradient(135deg, rgba(22, 91, 51, 0.08), rgba(201, 162, 74, 0.12)) !important;
+}
+
+.menu-tab--festive:hover {
+  background: linear-gradient(135deg, rgba(22, 91, 51, 0.16), rgba(201, 162, 74, 0.22)) !important;
+}
+
+.menu-tab--festive.is-active {
+  background: linear-gradient(135deg, var(--xmas-pine), var(--xmas-pine-mid)) !important;
+  color: #fffdf8 !important;
+  border-color: var(--gold) !important;
+  box-shadow: 0 6px 20px rgba(15, 61, 38, 0.35) !important;
+}
+
+html.theme-christmas .cake-card[data-festive="true"] {
+  border-color: rgba(22, 91, 51, 0.24);
+}
+
+html.theme-christmas .cake-card[data-festive="true"]:hover {
+  border-color: var(--xmas-pine-mid);
+  box-shadow: 0 16px 38px rgba(15, 61, 38, 0.16), 0 0 0 1px rgba(201, 162, 74, 0.4);
+}
+
+.xmas-card-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(15, 61, 38, 0.92), rgba(126, 21, 34, 0.92));
+  border: 1px solid rgba(231, 203, 132, 0.7);
+  color: #fffdf8;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32);
+  pointer-events: none;
+}
+
+html.theme-christmas .btn-add:hover {
+  background: linear-gradient(135deg, var(--maroon), var(--xmas-pine-mid));
+}
+
+/* ---------- Specialities Festive Cards ---------- */
+html.theme-christmas .specialities {
+  background: linear-gradient(180deg, #fbf1dc 0%, #f7ebd2 100%);
+}
+
+html.theme-christmas .spec-card {
+  position: relative;
+  overflow: hidden;
+  border: 1.5px solid rgba(22, 91, 51, 0.16);
+  border-top: 3px solid var(--xmas-pine-mid);
+}
+
+html.theme-christmas .spec-card::after {
+  content: '❄️';
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  font-size: 1.05rem;
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+html.theme-christmas .spec-card:hover {
+  border-color: var(--gold);
+  border-top-color: var(--xmas-berry);
+  box-shadow: 0 14px 32px rgba(15, 61, 38, 0.14);
+}
+
+/* ---------- Lookbook Showcase Midnight Pine & Gold ---------- */
+html.theme-christmas .lookbook {
+  background: linear-gradient(180deg, #160306 0%, #0d261a 50%, #160306 100%);
+}
+
+html.theme-christmas .showcase__spotlight {
+  background: radial-gradient(circle, rgba(231, 203, 132, 0.32) 0%, rgba(31, 122, 70, 0.16) 48%, transparent 75%);
+}
+
+html.theme-christmas .hotspot-popover {
+  background: rgba(15, 36, 25, 0.94);
+  border-color: var(--gold-light);
+}
+
+html.theme-christmas .mobile-showcase-card {
+  background: linear-gradient(135deg, rgba(15, 61, 38, 0.65), rgba(67, 10, 17, 0.85));
+}
+
+/* ---------- WhatsApp CTA Festive Showcase ---------- */
+html.theme-christmas .wa-cta-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #3c0810 0%, #123b26 55%, #200407 100%);
+  border-color: var(--gold-light);
+  box-shadow: 0 25px 60px rgba(15, 61, 38, 0.28);
+}
+
+html.theme-christmas .wa-cta-badge {
+  background: linear-gradient(135deg, rgba(22, 91, 51, 0.75), rgba(184, 29, 42, 0.65));
+  border-color: var(--gold-light);
+  color: #fffdf8;
+}
+
+.xmas-cta-ornament {
+  position: absolute;
+  top: -16px;
+  right: 22px;
+  font-size: 3.4rem;
+  opacity: 0.16;
+  pointer-events: none;
+  transform: rotate(12deg);
+}
+
+/* ---------- Testimonials & Locations Festive Polish ---------- */
+html.theme-christmas .testimonial-card {
+  position: relative;
+  border-color: rgba(22, 91, 51, 0.2);
+}
+
+html.theme-christmas .testimonial-card:hover {
+  border-color: var(--xmas-pine-mid);
+}
+
+.xmas-review-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(22, 91, 51, 0.1);
+  border: 1px solid rgba(22, 91, 51, 0.25);
+  color: var(--xmas-pine);
+  font-size: 0.72rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+html.theme-christmas .location-card.is-active {
+  border-color: var(--xmas-pine-mid);
+  box-shadow: 0 12px 30px rgba(15, 61, 38, 0.2);
+}
+
+html.theme-christmas .locations__map-panel {
+  border-color: rgba(231, 203, 132, 0.85);
+}
+
+/* ---------- Footer Festive Garland & Greeting ---------- */
+html.theme-christmas .footer {
+  position: relative;
+  background: linear-gradient(180deg, #2d060b 0%, #143624 100%);
+}
+
+.xmas-footer-garland {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background: repeating-linear-gradient(
+    90deg,
+    #b81d2a 0 28px,
+    #c9a24a 28px 56px,
+    #165b33 56px 84px
+  );
+  opacity: 0.9;
+}
+
+.xmas-footer-wish {
+  max-width: 1380px;
+  width: 92%;
+  margin: 0 auto 24px;
+  padding: 14px 22px;
+  border-radius: 14px;
+  background: rgba(255, 253, 248, 0.08);
+  border: 1px solid rgba(231, 203, 132, 0.38);
+  color: var(--gold-light);
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Cart Drawer Festive Styling ---------- */
+html.theme-christmas .cart-drawer__header {
+  background: linear-gradient(135deg, #fffdf8, #f7efe0);
+  border-bottom: 2px solid rgba(22, 91, 51, 0.16);
+}
+
+/* ---------- Floating WhatsApp Santa Cap ---------- */
+html.theme-christmas .floating-wa {
+  overflow: visible;
+  box-shadow: 0 10px 28px rgba(15, 61, 38, 0.45), 0 0 0 3px rgba(231, 203, 132, 0.65);
+}
+
+.xmas-wa-hat {
+  position: absolute;
+  top: -17px;
+  right: -6px;
+  width: 34px;
+  height: 28px;
+  transform: rotate(18deg);
+  pointer-events: none;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+}
+
+/* ---------- Responsive Refinements ---------- */
+@media (max-width: 960px) {
+  html.theme-christmas .ribbon__stats {
+    grid-template-columns: repeat(2, minmax(0, 220px));
+    gap: 44px 20px;
+  }
+}
+
+@media (max-width: 860px) {
+  html.theme-christmas .hero--creme {
+    padding-top: 86px;
+  }
+  .xmas-hero-garland {
+    top: -42px;
+    height: 140px;
+    background-size: 320px auto;
+  }
+  html.theme-christmas .about {
+    padding-bottom: 100px;
+  }
+  html.theme-christmas .about__content .section-eyebrow::after {
+    display: none;
+  }
+  .xmas-about-pine-tr {
+    width: 165px;
+  }
+  .xmas-about-bow-tl {
+    width: 120px;
+    top: -20px;
+    left: -18px;
+  }
+  .xmas-about-gifts {
+    width: 150px;
+  }
+}
+
+@media (max-width: 640px) {
+  html.theme-christmas {
+    --topbar-h: 62px;
+  }
+  html.theme-christmas .topbar__static {
+    font-size: 0.72rem;
+    line-height: 1.25;
+  }
+  html.theme-christmas .hero--creme {
+    padding-top: 74px;
+  }
+  .xmas-hero-garland {
+    top: -34px;
+    height: 118px;
+    background-size: 260px auto;
+  }
+  .xmas-about-pine-tr {
+    width: 130px;
+  }
+  .xmas-about-bow-tl {
+    width: 96px;
+    top: -16px;
+    left: -12px;
+  }
+  .xmas-about-gifts {
+    width: 115px;
+    right: 2%;
+  }
+  .xmas-about-bauble {
+    width: 48px;
+    height: 42px;
+  }
+  html.theme-christmas .ribbon {
+    padding: 64px 0 72px;
+  }
+  html.theme-christmas .ribbon__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 38px 14px;
+  }
+  html.theme-christmas .ribbon .stat {
+    padding: 28px 10px 16px;
+  }
+  .xmas-stat-medallion {
+    width: 44px;
+    height: 44px;
+    top: -28px;
+  }
+  .xmas-stat-medallion svg {
+    width: 22px;
+    height: 22px;
+  }
+  .xmas-ribbon-banner {
+    font-size: 0.78rem;
+    padding: 8px 16px;
+    text-align: center;
+  }
+  .xmas-banner-holly {
+    display: none;
+  }
+  .xmas-countdown-pill {
+    font-size: 0.65rem;
+    padding: 1px 7px;
+  }
+  .xmas-wa-hat {
+    width: 28px;
+    height: 23px;
+    top: -14px;
+    right: -5px;
+  }
+}
+
+/* ---------- Reduced Motion Safety ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .xmas-bulb,
+  .xmas-bokeh {
+    animation: none !important;
+  }
+  .xmas-snow-canvas {
+    display: none !important;
+  }
+}

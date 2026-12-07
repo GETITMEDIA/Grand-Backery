@@ -1645,12 +1645,24 @@ button:focus-visible,
 }
 
 @media (max-width: 640px) {
+  :root { 
+    --topbar-h: 54px; 
+    --nav-h: 110px;
+  }
+  .topbar__static { font-size: 0.75rem; line-height: 1.4; padding: 4px 0; }
   .topbar__whatsapp-text { display: none; }
 
-  .nav__logo img { width: 100px; height: 100px; }
-  .nav__logo-text strong { font-size: 1.2rem; }
-  .nav__logo-text em { font-size: 0.95rem; }
-  .nav__inner { padding: 0 3.5%; gap: 10px; }
+  .nav__inner { padding: 0 16px; gap: 8px; justify-content: space-between; }
+  
+  .nav__logo { gap: 8px; flex-shrink: 1; overflow: hidden; }
+  .nav__logo img { width: 95px; height: 95px; flex-shrink: 0; }
+  .nav__logo-text { flex-shrink: 1; }
+  .nav__logo-text strong { font-size: 1.15rem; white-space: normal; line-height: 1.1; display: block; margin-bottom: 2px; }
+  .nav__logo-text em { font-size: 0.9rem; white-space: nowrap; display: block; }
+
+  .nav__actions { gap: 8px; flex-shrink: 0; }
+  .nav__cart { width: 40px; height: 40px; }
+  .nav__hamburger { width: 36px; height: 36px; }
 
   .hero__bg-text { font-size: clamp(3rem, 16vw, 6rem); }
   .hero__flavors-label { display: none; }
@@ -1677,12 +1689,12 @@ button:focus-visible,
 }
 
 @media (max-width: 340px) {
-  :root { --nav-h: 90px; }
-  .nav__logo img { width: 75px; height: 75px; }
-  .nav__logo-text strong { font-size: 1.05rem; }
-  .nav__logo-text em { font-size: 0.8rem; }
-  .nav__inner { padding: 0 2%; gap: 6px; }
+  :root { --nav-h: 100px; }
+  .nav__inner { padding: 0 12px; gap: 4px; }
   .nav__logo { gap: 6px; }
+  .nav__logo img { width: 80px; height: 80px; }
+  .nav__logo-text strong { font-size: 1rem; }
+  .nav__logo-text em { font-size: 0.75rem; }
   .nav__actions { gap: 4px; }
   .nav__cart { width: 36px; height: 36px; }
   .nav__hamburger { width: 36px; height: 36px; }

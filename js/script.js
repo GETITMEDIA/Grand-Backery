@@ -374,7 +374,11 @@
         'Image: ' + getAbsoluteImageUrl(item.img);
     });
 
-    var message = 'Hi Grand Bakery!\n\n' +
+    var greeting = window.__GRAND_CHRISTMAS__
+      ? 'Hi Grand Bakery! 🎄 Merry Christmas!\n\n'
+      : 'Hi Grand Bakery!\n\n';
+
+    var message = greeting +
       'I would like to place an order for the following items:\n\n' +
       itemBlocks.join('\n\n') +
       '\n\n' +
@@ -680,8 +684,9 @@
         // Filter items
         menuItems.forEach(function(item) {
           var category = item.getAttribute('data-category');
-          // If 'all', show item. If category matches filter, show item. Otherwise hide.
-          if (filterValue === 'all' || category === filterValue) {
+          var isFestive = item.getAttribute('data-festive') === 'true';
+          // If 'all', show item. If 'festive', show curated holiday items. Otherwise match category.
+          if (filterValue === 'all' || (filterValue === 'festive' && isFestive) || category === filterValue) {
             item.classList.remove('hidden');
           } else {
             item.classList.add('hidden');
