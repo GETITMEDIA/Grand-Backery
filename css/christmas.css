@@ -260,8 +260,7 @@ html.theme-christmas .hero--creme {
 }
 
 html.theme-christmas .hero__slide-badge {
-  background: linear-gradient(135deg, rgba(184, 29, 42, 0.35), rgba(201, 162, 74, 0.2));
-  border-color: rgba(231, 203, 132, 0.5);
+  display: none;
 }
 
 html.theme-christmas .hero__center-image-wrap::after {
@@ -715,64 +714,6 @@ html.theme-christmas .ribbon .stat--est::after { right: 16px; transform: scaleX(
 .xmas-banner-snow--l { left: 16px; }
 .xmas-banner-snow--r { right: 16px; }
 
-/* ---------- Menu Section: Festive Tab & Cake Card Ribbons ---------- */
-html.theme-christmas .menu {
-  background:
-    radial-gradient(circle at 12% 18%, rgba(22, 91, 51, 0.05) 0%, transparent 35%),
-    radial-gradient(circle at 88% 82%, rgba(184, 29, 42, 0.05) 0%, transparent 35%),
-    #fffbf5;
-}
-
-.menu-tab--festive {
-  border-color: var(--xmas-pine-mid) !important;
-  color: var(--xmas-pine) !important;
-  background: linear-gradient(135deg, rgba(22, 91, 51, 0.08), rgba(201, 162, 74, 0.12)) !important;
-}
-
-.menu-tab--festive:hover {
-  background: linear-gradient(135deg, rgba(22, 91, 51, 0.16), rgba(201, 162, 74, 0.22)) !important;
-}
-
-.menu-tab--festive.is-active {
-  background: linear-gradient(135deg, var(--xmas-pine), var(--xmas-pine-mid)) !important;
-  color: #fffdf8 !important;
-  border-color: var(--gold) !important;
-  box-shadow: 0 6px 20px rgba(15, 61, 38, 0.35) !important;
-}
-
-html.theme-christmas .cake-card[data-festive="true"] {
-  border-color: rgba(22, 91, 51, 0.24);
-}
-
-html.theme-christmas .cake-card[data-festive="true"]:hover {
-  border-color: var(--xmas-pine-mid);
-  box-shadow: 0 16px 38px rgba(15, 61, 38, 0.16), 0 0 0 1px rgba(201, 162, 74, 0.4);
-}
-
-.xmas-card-badge {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  z-index: 3;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 5px 11px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, rgba(15, 61, 38, 0.92), rgba(126, 21, 34, 0.92));
-  border: 1px solid rgba(231, 203, 132, 0.7);
-  color: #fffdf8;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32);
-  pointer-events: none;
-}
-
-html.theme-christmas .btn-add:hover {
-  background: linear-gradient(135deg, var(--maroon), var(--xmas-pine-mid));
-}
-
 /* ---------- Specialities Festive Cards (Snow-Capped Mockup Match) ---------- */
 html.theme-christmas .specialities {
   position: relative;
@@ -1078,25 +1019,181 @@ html.theme-christmas .mobile-showcase-card {
 html.theme-christmas .wa-cta-card {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #3c0810 0%, #123b26 55%, #200407 100%);
+  padding: 46px 54px;
+  background: linear-gradient(135deg, #3c0810 0%, #123b26 55%, #1d0407 100%);
   border-color: var(--gold-light);
   box-shadow: 0 25px 60px rgba(15, 61, 38, 0.28);
 }
 
+html.theme-christmas .wa-cta-visual,
+html.theme-christmas .wa-cta-content {
+  position: relative;
+  z-index: 3;
+}
+
+html.theme-christmas .wa-cta-visual {
+  overflow: visible;
+  box-shadow: 0 0 26px rgba(231, 203, 132, 0.35), 0 14px 35px rgba(0, 0, 0, 0.45);
+}
+
+html.theme-christmas .wa-cta-img {
+  border-radius: 16px;
+}
+
+.xmas-cta-decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.xmas-cta-pine-tl {
+  position: absolute;
+  top: -28px;
+  left: -34px;
+  width: clamp(220px, 24vw, 330px);
+  height: auto;
+  transform: rotate(-12deg);
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.4));
+}
+
+.xmas-cta-lights-tr {
+  position: absolute;
+  top: -14px;
+  right: 8%;
+  width: clamp(260px, 28vw, 380px);
+  height: auto;
+  opacity: 0.85;
+}
+
+.xmas-cta-pine-tr {
+  position: absolute;
+  top: -28px;
+  right: -34px;
+  width: clamp(240px, 26vw, 360px);
+  height: auto;
+  transform: scaleX(-1) rotate(-12deg);
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.4));
+}
+
+.xmas-cta-bauble {
+  position: absolute;
+  height: auto;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
+}
+
+.xmas-cta-bauble--gold {
+  top: 42px;
+  right: clamp(46px, 5vw, 76px);
+  width: clamp(32px, 3.2vw, 44px);
+}
+
+.xmas-cta-bauble--red {
+  top: 32px;
+  right: clamp(140px, 14vw, 200px);
+  width: clamp(26px, 2.6vw, 36px);
+}
+
+.xmas-cta-flake {
+  position: absolute;
+  height: auto;
+  opacity: 0.14;
+}
+
+.xmas-cta-flake--1 { top: 28px; left: 48%; width: 52px; }
+.xmas-cta-flake--2 { bottom: 68px; right: 26%; width: 62px; }
+
+.xmas-cta-snowbank {
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  right: 0;
+  height: 58px;
+  background-image: url('../images/about-gifts/snow-bank.png');
+  background-repeat: repeat-x;
+  background-position: bottom center;
+  background-size: auto 100%;
+  z-index: 2;
+}
+
+.xmas-cta-gifts {
+  position: absolute;
+  bottom: 4px;
+  right: 2%;
+  width: clamp(120px, 13vw, 175px);
+  height: auto;
+  z-index: 3;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
+}
+
+.xmas-cta-pinecones {
+  position: absolute;
+  bottom: 6px;
+  right: calc(2% + clamp(108px, 11.5vw, 155px));
+  width: clamp(54px, 5.5vw, 76px);
+  height: auto;
+  z-index: 4;
+  transform: scaleX(-1);
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
+}
+
+.xmas-cta-bow {
+  position: absolute;
+  top: -22px;
+  left: -24px;
+  width: clamp(78px, 8vw, 105px);
+  height: auto;
+  transform: rotate(-18deg);
+  pointer-events: none;
+  z-index: 4;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
+}
+
+.xmas-cta-holly {
+  position: absolute;
+  bottom: -16px;
+  right: -18px;
+  width: clamp(58px, 6vw, 76px);
+  height: auto;
+  pointer-events: none;
+  z-index: 4;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35));
+}
+
 html.theme-christmas .wa-cta-badge {
-  background: linear-gradient(135deg, rgba(22, 91, 51, 0.75), rgba(184, 29, 42, 0.65));
+  background: linear-gradient(135deg, rgba(22, 91, 51, 0.78), rgba(184, 29, 42, 0.72));
   border-color: var(--gold-light);
   color: #fffdf8;
 }
 
-.xmas-cta-ornament {
-  position: absolute;
-  top: -16px;
-  right: 22px;
-  font-size: 3.4rem;
-  opacity: 0.16;
-  pointer-events: none;
-  transform: rotate(12deg);
+html.theme-christmas .btn-wa-hero {
+  padding: 11px 22px;
+  gap: 10px;
+  background: linear-gradient(135deg, #1b7a46 0%, #0f4c2b 100%);
+  border: 1.5px solid var(--gold-light);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), 0 0 14px rgba(231, 203, 132, 0.22);
+}
+
+html.theme-christmas .btn-wa-hero:hover {
+  background: linear-gradient(135deg, #229254 0%, #146338 100%);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.42), 0 0 20px rgba(231, 203, 132, 0.38);
+}
+
+html.theme-christmas .btn-wa-hero svg {
+  width: 21px;
+  height: 21px;
+}
+
+html.theme-christmas .wa-btn-label {
+  font-size: 0.96rem;
+  font-weight: 700;
+  margin-bottom: 1px;
+}
+
+html.theme-christmas .wa-btn-num {
+  font-size: 0.78rem;
+  color: var(--gold-light);
+  opacity: 0.95;
 }
 
 /* ---------- Testimonials & Locations Festive Polish ---------- */
@@ -1168,12 +1265,12 @@ html.theme-christmas .footer {
   top: clamp(12px, 2vw, 32px);
   bottom: auto;
   left: 0;
-  width: clamp(220px, 22vw, 330px);
+  width: clamp(260px, 26vw, 400px);
   height: auto;
   pointer-events: none;
   z-index: 2;
   filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45));
-  animation: xmasSleighFly 13s linear infinite;
+  animation: xmasSleighFly 22s linear infinite;
 }
 
 @keyframes xmasSleighFly {
@@ -1333,74 +1430,138 @@ html.theme-christmas .floating-wa {
 }
 
 /* ---------- Responsive Refinements ---------- */
+@media (max-width: 1180px) {
+  html.theme-christmas {
+    --nav-h: 108px;
+  }
+  html.theme-christmas .nav__logo img {
+    width: 102px;
+    height: 102px;
+  }
+}
+
 @media (max-width: 1080px) {
   html.theme-christmas .spec-grid {
     row-gap: 44px;
   }
+  html.theme-christmas .footer {
+    background: linear-gradient(180deg, #2d060b 0%, #0d2b1c 45%, #092416 100%);
+  }
+  .xmas-footer-bg {
+    display: none;
+  }
+  html.theme-christmas .footer__brand {
+    align-items: flex-start;
+    text-align: left;
+  }
+  html.theme-christmas .footer__logo {
+    margin-left: 0;
+  }
+  html.theme-christmas .footer__col:not(:last-child)::after {
+    display: none;
+  }
+  html.theme-christmas .footer__inner {
+    padding-bottom: clamp(205px, 26vw, 270px);
+  }
+  .xmas-footer-sleigh {
+    width: clamp(240px, 30vw, 320px);
+    top: auto;
+    bottom: clamp(150px, 20vw, 225px);
+    animation-duration: 20s;
+  }
 }
 
 @media (max-width: 960px) {
+  html.theme-christmas .hero--creme {
+    padding-top: 90px;
+  }
+  .xmas-hero-garland {
+    top: -46px;
+    height: 148px;
+    background-size: 350px auto;
+  }
   html.theme-christmas .ribbon__stats {
     grid-template-columns: repeat(2, minmax(0, 220px));
     gap: 44px 20px;
+  }
+  html.theme-christmas .wa-cta-card {
+    padding: 36px 30px;
+    gap: 28px;
   }
 }
 
 @media (max-width: 860px) {
   html.theme-christmas .hero--creme {
-    padding-top: 86px;
+    padding-top: 82px;
   }
   .xmas-hero-garland {
-    top: -42px;
-    height: 140px;
-    background-size: 320px auto;
+    top: -40px;
+    height: 132px;
+    background-size: 310px auto;
   }
   html.theme-christmas .about {
-    padding-bottom: 100px;
+    padding-bottom: 92px;
   }
   html.theme-christmas .about__content .section-eyebrow::after {
     display: none;
   }
   .xmas-about-pine-tl,
   .xmas-about-pine-tr {
-    width: 240px;
+    width: 220px;
     top: -20px;
   }
   .xmas-about-hang-bauble--1 { top: 36px; right: 44px; width: 32px; }
   .xmas-about-hang-bauble--2 { top: 52px; right: 14px; width: 26px; }
   .xmas-about-bow-tl {
-    width: 96px;
-    top: -20px;
-    left: -18px;
+    width: 92px;
+    top: -18px;
+    left: -16px;
   }
   .xmas-about-gifts {
-    width: 155px;
+    width: 150px;
   }
   .xmas-about-pinecones {
-    right: calc(2.5% + 140px);
-    width: 64px;
+    right: calc(2.5% + 135px);
+    width: 60px;
+  }
+  html.theme-christmas .wa-cta-card {
+    padding: 30px 24px 36px;
+    gap: 24px;
   }
 }
 
 @media (max-width: 640px) {
   html.theme-christmas {
-    --topbar-h: 62px;
+    --topbar-h: 40px;
+    --nav-h: 98px;
+  }
+  html.theme-christmas .nav__logo img {
+    width: 88px;
+    height: 88px;
   }
   html.theme-christmas .topbar__static {
-    font-size: 0.72rem;
+    font-size: 0.74rem;
     line-height: 1.25;
   }
   html.theme-christmas .hero--creme {
-    padding-top: 74px;
+    padding-top: 66px;
+    padding-bottom: 66px;
   }
   .xmas-hero-garland {
-    top: -34px;
-    height: 118px;
-    background-size: 260px auto;
+    top: -28px;
+    height: 94px;
+    background-size: 225px auto;
+  }
+  .xmas-hero-season-pill {
+    font-size: 0.68rem;
+    padding: 5px 12px;
+  }
+  html.theme-christmas .about {
+    padding-bottom: 84px;
   }
   .xmas-about-pine-tl,
   .xmas-about-pine-tr {
-    width: 175px;
+    width: 148px;
     top: -14px;
   }
   .xmas-about-hang-bauble,
@@ -1408,83 +1569,245 @@ html.theme-christmas .floating-wa {
     display: none;
   }
   .xmas-about-bow-tl {
-    width: 82px;
-    top: -16px;
-    left: -14px;
+    width: 68px;
+    top: -14px;
+    left: -10px;
+  }
+  .xmas-about-hat {
+    width: 42px;
+    top: -18px;
+    left: -6px;
+  }
+  .xmas-about-badge-holly {
+    width: 48px;
+    bottom: -10px;
+    right: -18px;
+  }
+  .xmas-about-snowbank {
+    height: 62px;
   }
   .xmas-about-gifts {
-    width: 115px;
+    width: 96px;
     right: 2%;
   }
   .xmas-about-pinecones {
-    right: calc(2% + 102px);
-    width: 48px;
-  }
-  .xmas-about-bauble {
+    right: calc(2% + 86px);
     width: 40px;
   }
+  .xmas-about-bauble {
+    width: 34px;
+    bottom: -12px;
+    right: -6px;
+  }
   .xmas-about-corner-holly {
-    width: 56px;
+    width: 46px;
+    bottom: -12px;
+    right: 12px;
+  }
+  .xmas-title-holly,
+  .xmas-spec-title-holly {
+    width: 30px;
   }
   html.theme-christmas .specialities {
-    padding: 64px 0 96px;
+    padding: 54px 0 84px;
   }
   html.theme-christmas .specialities .section-eyebrow::after {
     display: none;
   }
-  .xmas-spec-pine-tl { width: 130px; top: -18px; left: -30px; }
-  .xmas-spec-pine-tr { width: 175px; top: -16px; right: -22px; }
-  .xmas-spec-lights-tr { width: 210px; right: 2%; }
+  html.theme-christmas .spec-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 36px 12px;
+    margin-top: 26px;
+  }
+  html.theme-christmas .spec-card {
+    padding: 26px 12px 14px;
+    border-radius: 16px;
+  }
+  .xmas-spec-snow {
+    top: -12px;
+    height: 22px;
+  }
+  .xmas-spec-bow {
+    width: 36px;
+    top: -17px;
+  }
+  .xmas-spec-flake {
+    width: 15px;
+    top: 15px;
+  }
+  .xmas-spec-flake--l { left: 8px; }
+  .xmas-spec-flake--r { right: 8px; }
+  html.theme-christmas .spec-icon {
+    width: 52px;
+    height: 52px;
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+  }
+  html.theme-christmas .spec-card h3 {
+    font-size: 0.9rem;
+    line-height: 1.25;
+  }
+  html.theme-christmas .spec-card p {
+    font-size: 0.75rem;
+    line-height: 1.38;
+  }
+  .xmas-spec-divider {
+    margin-top: 10px;
+  }
+  .xmas-spec-snowbank { height: 58px; }
+  .xmas-spec-pine-tl { width: 118px; top: -16px; left: -26px; }
+  .xmas-spec-pine-tr { width: 152px; top: -14px; right: -20px; }
+  .xmas-spec-lights-tr { width: 175px; right: 2%; }
   .xmas-spec-bow-tr,
   .xmas-spec-bauble { display: none; }
-  .xmas-spec-gifts { width: 96px; }
-  .xmas-spec-pinecones--l { left: calc(1% + 86px); width: 42px; }
-  .xmas-spec-pinecones--r { right: calc(1% + 86px); width: 42px; }
+  .xmas-spec-gifts { width: 88px; }
+  .xmas-spec-pinecones--l { left: calc(1% + 78px); width: 38px; }
+  .xmas-spec-pinecones--r { right: calc(1% + 78px); width: 38px; }
   html.theme-christmas .ribbon {
-    padding: 64px 0 72px;
+    padding: 56px 0 64px;
   }
   html.theme-christmas .ribbon__stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 38px 14px;
+    gap: 36px 12px;
   }
   html.theme-christmas .ribbon .stat {
-    padding: 28px 10px 16px;
+    padding: 26px 10px 15px;
+  }
+  html.theme-christmas .ribbon .stat__num {
+    font-size: 1.75rem;
+  }
+  html.theme-christmas .ribbon .stat__label {
+    font-size: 0.76rem;
   }
   .xmas-stat-medallion {
-    width: 44px;
-    height: 44px;
-    top: -28px;
+    width: 42px;
+    height: 42px;
+    top: -26px;
   }
   .xmas-stat-medallion svg {
-    width: 22px;
-    height: 22px;
+    width: 20px;
+    height: 20px;
   }
   .xmas-ribbon-banner {
-    font-size: 0.78rem;
-    padding: 8px 16px;
+    font-size: 0.76rem;
+    padding: 8px 14px;
     text-align: center;
   }
   .xmas-banner-holly {
     display: none;
   }
   .xmas-countdown-pill {
-    font-size: 0.65rem;
+    font-size: 0.64rem;
     padding: 1px 7px;
   }
-  .xmas-wa-hat {
-    width: 28px;
-    height: 23px;
+  .showcase__spotlight {
+    width: 260px;
+    height: 260px;
+  }
+  html.theme-christmas .wa-cta-card {
+    padding: 24px 16px 36px;
+    border-radius: 20px;
+    gap: 20px;
+  }
+  html.theme-christmas .wa-cta-title {
+    font-size: clamp(1.35rem, 5.4vw, 1.7rem);
+  }
+  html.theme-christmas .btn-wa-hero {
+    width: 100%;
+    max-width: 290px;
+    justify-content: center;
+    min-height: 46px;
+  }
+  .xmas-cta-pine-tr {
+    width: 135px;
     top: -14px;
-    right: -5px;
+  }
+  .xmas-cta-lights-tr { width: 160px; right: 2%; }
+  .xmas-cta-bauble,
+  .xmas-cta-flake { display: none; }
+  .xmas-cta-gifts { width: 84px; }
+  .xmas-cta-pinecones { right: calc(2% + 76px); width: 36px; }
+  .xmas-cta-bow { width: 58px; top: -14px; left: -12px; }
+  .xmas-cta-holly { width: 46px; bottom: -10px; right: -10px; }
+  html.theme-christmas .footer {
+    padding-top: 44px;
+  }
+  html.theme-christmas .footer__brand {
+    align-items: flex-start;
+    text-align: left;
+  }
+  html.theme-christmas .footer__logo {
+    margin-left: 0;
+    width: 96px;
+  }
+  html.theme-christmas .footer__col {
+    padding-right: 0;
+  }
+  html.theme-christmas .footer__inner {
+    padding-bottom: 185px;
+    gap: 24px;
   }
   .xmas-footer-village {
-    bottom: 84px;
-    height: auto;
+    bottom: 92px;
+    height: 118px;
+    object-fit: cover;
+    object-position: center bottom;
   }
   .xmas-footer-sleigh {
-    width: 170px;
-    top: 10px;
-    bottom: auto;
+    width: 230px;
+    top: auto;
+    bottom: 165px;
+    animation-duration: 19s;
+  }
+  html.theme-christmas .footer__bottom .container {
+    justify-content: center !important;
+    text-align: center;
+  }
+  html.theme-christmas .footer__bottom p {
+    text-align: center !important;
+    font-size: 0.82rem !important;
+  }
+  .xmas-wa-hat {
+    width: 26px;
+    height: 22px;
+    top: -13px;
+    right: -4px;
+  }
+}
+
+@media (max-width: 420px) {
+  html.theme-christmas .footer__inner {
+    padding-bottom: 195px;
+  }
+  .xmas-footer-village {
+    bottom: 108px;
+    height: 108px;
+  }
+  .xmas-footer-sleigh {
+    width: 215px;
+    bottom: 175px;
+  }
+}
+
+@media (max-width: 360px) {
+  html.theme-christmas {
+    --topbar-h: 42px;
+    --nav-h: 88px;
+  }
+  html.theme-christmas .nav__logo img {
+    width: 78px;
+    height: 78px;
+  }
+  html.theme-christmas .ribbon__stats {
+    gap: 34px 10px;
+  }
+  html.theme-christmas .ribbon .stat__num {
+    font-size: 1.65rem;
+  }
+  .xmas-spec-pine-tl,
+  .xmas-spec-pine-tr,
+  .xmas-spec-lights-tr {
+    opacity: 0.72;
   }
 }
 

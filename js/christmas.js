@@ -74,8 +74,7 @@
     }
 
     topbarItem.innerHTML =
-      '<span class="xmas-countdown-pill">' + pillText + '</span>' +
-      '<span>Festive Cakes &amp; Hampers — Call/WhatsApp: ' +
+      '<span>🎄 Merry Christmas! Call/WhatsApp: ' +
       '<a href="tel:+919597310500" style="font-weight: 600; text-decoration: underline;">+91 95973 10500</a></span>';
   }
 
@@ -90,18 +89,18 @@
      3. Logo Santa Hat, Holly Badges & Floating WhatsApp Cap
   --------------------------------------------------------- */
   function initLogoAndFloatingDecor() {
-    var navLogo = document.querySelector('.nav__logo');
-    var navImg = navLogo ? navLogo.querySelector('img') : null;
-    if (navLogo && navImg && !navLogo.querySelector('.xmas-logo-wrap')) {
-      // Keep the original logo untouched; use the seasonal asset only in December.
-      navImg.src = 'images/christmas-logo.png';
-      navImg.alt = 'Grand Bakery Christmas crest - Since 1963';
-    }
+    var xmasLogo = 'images/christmas-logo.png';
+    var logoTargets = document.querySelectorAll(
+      '.nav__logo img, .consultation-avatar img, .about__logo-img, .footer__logo'
+    );
+    logoTargets.forEach(function (img) {
+      img.src = xmasLogo;
+      img.alt = 'Grand Bakery Christmas crest — Since 1963';
+    });
 
-    var aboutLogo = document.querySelector('.about__logo-img');
-    if (aboutLogo) {
-      aboutLogo.src = 'images/christmas-logo.png';
-      aboutLogo.alt = 'Grand Bakery Christmas Crest Logo';
+    var favicon = document.querySelector('link[rel="icon"]');
+    if (favicon) {
+      favicon.href = xmasLogo;
     }
 
     var floatingWa = document.querySelector('.floating-wa');
@@ -133,16 +132,6 @@
         '<span class="xmas-bokeh xmas-bokeh--4"></span>';
       hero.insertBefore(decor, hero.firstChild);
     }
-
-    var slideLeftCols = hero.querySelectorAll('.hero__slide .hero__left-content');
-    slideLeftCols.forEach(function (leftCol) {
-      if (!leftCol.querySelector('.xmas-hero-season-pill')) {
-        var seasonPill = document.createElement('span');
-        seasonPill.className = 'xmas-hero-season-pill';
-        seasonPill.textContent = '🎄 Festive Season • Dec 1 – Dec 31';
-        leftCol.insertBefore(seasonPill, leftCol.firstChild);
-      }
-    });
 
     var consultTitles = hero.querySelector('.consultation-titles');
     if (consultTitles && !consultTitles.querySelector('.xmas-consult-ribbon')) {
@@ -307,40 +296,6 @@
   }
 
   /* ---------------------------------------------------------
-     6. Menu "🎄 Festive Picks" Tab & Curated Ribbon Badges
-  --------------------------------------------------------- */
-  function initMenuFestive() {
-    var festiveTab = document.querySelector('.menu-tab--festive');
-    if (festiveTab) {
-      festiveTab.hidden = false;
-    }
-
-    var curatedBadges = {
-      'red-velvet-glaze-cake': '🎄 Festive Favorite',
-      'dark-chocolate-mirror-glaze': '❄️ Winter Classic',
-      'butterscotch-cream-cake': '🎁 Party Hit',
-      'lotus-biscoff-cake': '✨ Holiday Special',
-      'pistachio-glazed-cake': '🌲 Festive Green',
-      'mint-chocolate-glazed-cake': '❄️ Mint Frost',
-      'classic-milk-chocolate-cake': '🍫 Christmas Rich',
-      'lotus-biscoff-dessert-cups-set': '🎉 Party Pack'
-    };
-
-    Object.keys(curatedBadges).forEach(function (cakeId) {
-      var card = document.querySelector('.cake-card[data-cake-id="' + cakeId + '"]');
-      if (!card) return;
-      card.setAttribute('data-festive', 'true');
-      var media = card.querySelector('.cake-media');
-      if (media && !media.querySelector('.xmas-card-badge')) {
-        var badge = document.createElement('span');
-        badge.className = 'xmas-card-badge';
-        badge.textContent = curatedBadges[cakeId];
-        media.appendChild(badge);
-      }
-    });
-  }
-
-  /* ---------------------------------------------------------
      6b. Specialities Section Festive Makeover (Mockup Match)
   --------------------------------------------------------- */
   function initSpecialitiesFestive() {
@@ -453,18 +408,45 @@
   }
 
   /* ---------------------------------------------------------
-     8. WhatsApp CTA Festive Upgrade
+     8. WhatsApp CTA Festive Upgrade (Using images/about-gifts/)
   --------------------------------------------------------- */
   function initCtaFestive() {
     var card = document.querySelector('.wa-cta-card');
     if (!card) return;
 
-    if (!card.querySelector('.xmas-cta-ornament')) {
-      var ornament = document.createElement('span');
-      ornament.className = 'xmas-cta-ornament';
-      ornament.setAttribute('aria-hidden', 'true');
-      ornament.textContent = '🎄';
-      card.appendChild(ornament);
+    var PROP = 'images/about-gifts/';
+
+    if (!card.querySelector('.xmas-cta-decor')) {
+      var decor = document.createElement('div');
+      decor.className = 'xmas-cta-decor';
+      decor.setAttribute('aria-hidden', 'true');
+      decor.innerHTML =
+        '<img src="' + PROP + 'fairy-lights.png" alt="" class="xmas-cta-lights-tr">' +
+        '<img src="' + PROP + 'pine-garland.png" alt="" class="xmas-cta-pine-tr">' +
+        '<img src="' + PROP + 'gold-bauble.png" alt="" class="xmas-cta-bauble xmas-cta-bauble--gold">' +
+        '<img src="' + PROP + 'red-bauble.png" alt="" class="xmas-cta-bauble xmas-cta-bauble--red">' +
+        '<img src="' + PROP + 'snowflake.png" alt="" class="xmas-cta-flake xmas-cta-flake--1">' +
+        '<img src="' + PROP + 'snowflake.png" alt="" class="xmas-cta-flake xmas-cta-flake--2">' +
+        '<img src="' + PROP + 'pinecones.png" alt="" class="xmas-cta-pinecones">' +
+        '<img src="' + PROP + 'gift-boxes.png" alt="" class="xmas-cta-gifts">';
+      card.insertBefore(decor, card.firstChild);
+    }
+
+    var visual = card.querySelector('.wa-cta-visual');
+    if (visual && !visual.querySelector('.xmas-cta-bow')) {
+      var bow = document.createElement('img');
+      bow.src = PROP + 'christmas-bow.png';
+      bow.alt = '';
+      bow.className = 'xmas-cta-bow';
+      bow.setAttribute('aria-hidden', 'true');
+      visual.appendChild(bow);
+
+      var holly = document.createElement('img');
+      holly.src = PROP + 'holly-berries.png';
+      holly.alt = '';
+      holly.className = 'xmas-cta-holly';
+      holly.setAttribute('aria-hidden', 'true');
+      visual.appendChild(holly);
     }
 
     var badge = card.querySelector('.wa-cta-badge');
@@ -472,7 +454,7 @@
     var desc = card.querySelector('.wa-cta-desc');
     var waBtn = card.querySelector('.btn-wa-hero');
 
-    if (badge) badge.textContent = '🎄 CHRISTMAS & NEW YEAR PRE-ORDERS OPEN';
+    if (badge) badge.style.display = 'none';
     if (title) title.textContent = 'Celebrate Christmas with Kunafa, Dessert Cups & Party Cakes!';
     if (desc) {
       desc.textContent =
@@ -610,7 +592,7 @@
     var flakes = [];
     var rafId = null;
 
-    /* Pre-render 3 intricate 6-pointed crystal snowflake sprites once for crisp 60fps rendering */
+    /* Pre-render 3 intricate 6-pointed crystal-blue snowflake sprites (visible on both dark & cream sections) */
     function buildCrystalSprite(variant) {
       var size = 64;
       var half = size / 2;
@@ -625,91 +607,94 @@
       octx.lineCap = 'round';
       octx.lineJoin = 'round';
 
-      /* Subtle frost outline/glow so crystals read crisply on both dark burgundy & light cream */
-      octx.shadowColor = 'rgba(130, 175, 215, 0.55)';
-      octx.shadowBlur = 4;
-      octx.strokeStyle = 'rgba(255, 255, 255, 0.96)';
-      octx.fillStyle = 'rgba(245, 251, 255, 0.95)';
+      function drawCrystalPaths(extraWidth) {
+        for (var i = 0; i < 6; i++) {
+          octx.save();
+          octx.rotate((i * Math.PI) / 3);
 
-      for (var i = 0; i < 6; i++) {
-        octx.save();
-        octx.rotate((i * Math.PI) / 3);
-
-        /* Primary crystal spine */
-        octx.lineWidth = variant === 1 ? 2.1 : 1.8;
-        octx.beginPath();
-        octx.moveTo(0, 0);
-        octx.lineTo(0, -r);
-        octx.stroke();
-
-        if (variant === 0) {
-          /* Classic dendritic crystal: two chevron branches per arm */
-          octx.lineWidth = 1.5;
+          octx.lineWidth = (variant === 1 ? 2.1 : 1.8) + extraWidth;
           octx.beginPath();
-          octx.moveTo(0, -r * 0.44);
-          octx.lineTo(-r * 0.22, -r * 0.62);
-          octx.moveTo(0, -r * 0.44);
-          octx.lineTo(r * 0.22, -r * 0.62);
-
-          octx.moveTo(0, -r * 0.72);
-          octx.lineTo(-r * 0.16, -r * 0.87);
-          octx.moveTo(0, -r * 0.72);
-          octx.lineTo(r * 0.16, -r * 0.87);
-          octx.stroke();
-        } else if (variant === 1) {
-          /* Royal star crystal: mid chevron + diamond tip + inner hex facet */
-          octx.lineWidth = 1.5;
-          octx.beginPath();
-          octx.moveTo(0, -r * 0.52);
-          octx.lineTo(-r * 0.24, -r * 0.7);
-          octx.moveTo(0, -r * 0.52);
-          octx.lineTo(r * 0.24, -r * 0.7);
+          octx.moveTo(0, 0);
+          octx.lineTo(0, -r);
           octx.stroke();
 
-          /* Tip crystal facet */
-          octx.beginPath();
-          octx.moveTo(0, -r - 2);
-          octx.lineTo(2.4, -r + 3.2);
-          octx.lineTo(0, -r + 6);
-          octx.lineTo(-2.4, -r + 3.2);
-          octx.closePath();
-          octx.fill();
-        } else {
-          /* Delicate fern crystal: triple fine branches */
-          octx.lineWidth = 1.35;
-          octx.beginPath();
-          octx.moveTo(0, -r * 0.34);
-          octx.lineTo(-r * 0.17, -r * 0.48);
-          octx.moveTo(0, -r * 0.34);
-          octx.lineTo(r * 0.17, -r * 0.48);
+          if (variant === 0) {
+            octx.lineWidth = 1.5 + extraWidth;
+            octx.beginPath();
+            octx.moveTo(0, -r * 0.44);
+            octx.lineTo(-r * 0.22, -r * 0.62);
+            octx.moveTo(0, -r * 0.44);
+            octx.lineTo(r * 0.22, -r * 0.62);
 
-          octx.moveTo(0, -r * 0.58);
-          octx.lineTo(-r * 0.21, -r * 0.73);
-          octx.moveTo(0, -r * 0.58);
-          octx.lineTo(r * 0.21, -r * 0.73);
+            octx.moveTo(0, -r * 0.72);
+            octx.lineTo(-r * 0.16, -r * 0.87);
+            octx.moveTo(0, -r * 0.72);
+            octx.lineTo(r * 0.16, -r * 0.87);
+            octx.stroke();
+          } else if (variant === 1) {
+            octx.lineWidth = 1.5 + extraWidth;
+            octx.beginPath();
+            octx.moveTo(0, -r * 0.52);
+            octx.lineTo(-r * 0.24, -r * 0.7);
+            octx.moveTo(0, -r * 0.52);
+            octx.lineTo(r * 0.24, -r * 0.7);
+            octx.stroke();
 
-          octx.moveTo(0, -r * 0.8);
-          octx.lineTo(-r * 0.11, -r * 0.91);
-          octx.moveTo(0, -r * 0.8);
-          octx.lineTo(r * 0.11, -r * 0.91);
-          octx.stroke();
+            octx.beginPath();
+            octx.moveTo(0, -r - 2);
+            octx.lineTo(2.4 + extraWidth * 0.4, -r + 3.2);
+            octx.lineTo(0, -r + 6);
+            octx.lineTo(-2.4 - extraWidth * 0.4, -r + 3.2);
+            octx.closePath();
+            octx.fill();
+          } else {
+            octx.lineWidth = 1.35 + extraWidth;
+            octx.beginPath();
+            octx.moveTo(0, -r * 0.34);
+            octx.lineTo(-r * 0.17, -r * 0.48);
+            octx.moveTo(0, -r * 0.34);
+            octx.lineTo(r * 0.17, -r * 0.48);
+
+            octx.moveTo(0, -r * 0.58);
+            octx.lineTo(-r * 0.21, -r * 0.73);
+            octx.moveTo(0, -r * 0.58);
+            octx.lineTo(r * 0.21, -r * 0.73);
+
+            octx.moveTo(0, -r * 0.8);
+            octx.lineTo(-r * 0.11, -r * 0.91);
+            octx.moveTo(0, -r * 0.8);
+            octx.lineTo(r * 0.11, -r * 0.91);
+            octx.stroke();
+          }
+
+          octx.restore();
         }
 
-        octx.restore();
+        octx.lineWidth = 1.3 + extraWidth;
+        octx.beginPath();
+        for (var j = 0; j < 6; j++) {
+          var a = (j * Math.PI) / 3;
+          var hx = Math.cos(a) * (r * 0.22);
+          var hy = Math.sin(a) * (r * 0.22);
+          if (j === 0) octx.moveTo(hx, hy);
+          else octx.lineTo(hx, hy);
+        }
+        octx.closePath();
+        octx.stroke();
       }
 
-      /* Inner hexagon crystal core */
-      octx.lineWidth = 1.3;
-      octx.beginPath();
-      for (var j = 0; j < 6; j++) {
-        var a = (j * Math.PI) / 3;
-        var hx = Math.cos(a) * (r * 0.22);
-        var hy = Math.sin(a) * (r * 0.22);
-        if (j === 0) octx.moveTo(hx, hy);
-        else octx.lineTo(hx, hy);
-      }
-      octx.closePath();
-      octx.stroke();
+      /* Pass 1: Crystal Ice-Blue outer edge + shadow (pops on light cream/white sections) */
+      octx.shadowColor = 'rgba(32, 118, 196, 0.52)';
+      octx.shadowBlur = 4;
+      octx.strokeStyle = 'rgba(68, 166, 232, 0.94)';
+      octx.fillStyle = 'rgba(72, 170, 235, 0.94)';
+      drawCrystalPaths(1.25);
+
+      /* Pass 2: Bright icy-sky core (shimmers on dark burgundy & pine sections) */
+      octx.shadowBlur = 0;
+      octx.strokeStyle = 'rgba(232, 247, 255, 0.96)';
+      octx.fillStyle = 'rgba(232, 247, 255, 0.96)';
+      drawCrystalPaths(0);
 
       return off;
     }
@@ -720,13 +705,13 @@
       var depth = Math.random(); /* 0 = far, 1 = close */
       return {
         x: Math.random() * width,
-        y: startTop ? -24 - Math.random() * 40 : Math.random() * height,
-        size: 10 + depth * 14, /* 10px – 24px crisp crystal flakes */
+        y: startTop ? -26 - Math.random() * 40 : Math.random() * height,
+        size: 12 + depth * 15, /* 12px – 27px crisp crystal-blue flakes */
         vy: 0.45 + depth * 0.85,
         vx: (Math.random() - 0.5) * 0.3,
         swayAmp: 0.22 + Math.random() * 0.45,
         swayPhase: Math.random() * Math.PI * 2,
-        opacity: 0.42 + depth * 0.46,
+        opacity: 0.55 + depth * 0.4,
         variant: Math.floor(Math.random() * sprites.length),
         rot: Math.random() * Math.PI * 2,
         rotSpeed: (Math.random() - 0.5) * 0.018
@@ -805,7 +790,6 @@
     initHeroDecor();
     initAboutFestive();
     initRibbonBanner();
-    initMenuFestive();
     initSpecialitiesFestive();
     initLookbookFestive();
     initCtaFestive();
