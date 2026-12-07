@@ -341,6 +341,107 @@
   }
 
   /* ---------------------------------------------------------
+     6b. Specialities Section Festive Makeover (Mockup Match)
+  --------------------------------------------------------- */
+  function initSpecialitiesFestive() {
+    var spec = document.getElementById('specialities');
+    if (!spec) return;
+
+    var PROP = 'images/about-gifts/';
+    var SNOW_CAP_SVG =
+      '<svg viewBox="0 0 220 34" preserveAspectRatio="none" aria-hidden="true">' +
+        '<path d="M2 22 C8 8, 28 3, 55 9 C78 14, 96 6, 110 6 C124 6, 142 14, 165 9 C192 3, 212 8, 218 22 C220 27, 214 31, 207 26 C198 20, 190 27, 181 23 C168 18, 158 29, 145 23 C133 18, 122 25, 110 25 C98 25, 87 18, 75 23 C62 29, 52 18, 39 23 C30 27, 22 20, 13 26 C6 31, 0 27, 2 22 Z" fill="#FFFFFF"/>' +
+        '<path d="M12 22 C35 16, 65 20, 110 18 C155 20, 185 16, 208 22 C195 29, 175 24, 152 25 C128 26, 92 26, 68 25 C45 24, 25 29, 12 22 Z" fill="#DCE8F5" opacity="0.55"/>' +
+      '</svg>';
+
+    if (!spec.querySelector('.xmas-spec-decor')) {
+      var decor = document.createElement('div');
+      decor.className = 'xmas-spec-decor';
+      decor.setAttribute('aria-hidden', 'true');
+      decor.innerHTML =
+        '<img src="' + PROP + 'pine-garland.png" alt="" class="xmas-spec-pine-tl">' +
+        '<img src="' + PROP + 'fairy-lights.png" alt="" class="xmas-spec-lights-tr">' +
+        '<img src="' + PROP + 'pine-garland.png" alt="" class="xmas-spec-pine-tr">' +
+        '<img src="' + PROP + 'christmas-bow.png" alt="" class="xmas-spec-bow-tr">' +
+        '<img src="' + PROP + 'gold-bauble.png" alt="" class="xmas-spec-bauble xmas-spec-bauble--gold">' +
+        '<img src="' + PROP + 'red-bauble.png" alt="" class="xmas-spec-bauble xmas-spec-bauble--red1">' +
+        '<img src="' + PROP + 'red-bauble.png" alt="" class="xmas-spec-bauble xmas-spec-bauble--red2">' +
+        '<div class="xmas-spec-snowbank"></div>' +
+        '<img src="' + PROP + 'gift-boxes.png" alt="" class="xmas-spec-gifts xmas-spec-gifts--l">' +
+        '<img src="' + PROP + 'pinecones.png" alt="" class="xmas-spec-pinecones xmas-spec-pinecones--l">' +
+        '<img src="' + PROP + 'gift-boxes.png" alt="" class="xmas-spec-gifts xmas-spec-gifts--r">' +
+        '<img src="' + PROP + 'pinecones.png" alt="" class="xmas-spec-pinecones xmas-spec-pinecones--r">';
+      spec.insertBefore(decor, spec.firstChild);
+    }
+
+    var title = spec.querySelector('.section-title');
+    if (title && !title.querySelector('.xmas-spec-title-holly')) {
+      var titleHolly = document.createElement('img');
+      titleHolly.src = PROP + 'holly-berries.png';
+      titleHolly.alt = '';
+      titleHolly.className = 'xmas-spec-title-holly';
+      titleHolly.setAttribute('aria-hidden', 'true');
+      title.appendChild(titleHolly);
+    }
+
+    var cards = spec.querySelectorAll('.spec-card');
+    cards.forEach(function (card, idx) {
+      if (!card.querySelector('.xmas-spec-snow')) {
+        var snow = document.createElement('span');
+        snow.className = 'xmas-spec-snow';
+        snow.setAttribute('aria-hidden', 'true');
+        snow.innerHTML = SNOW_CAP_SVG;
+        card.insertBefore(snow, card.firstChild);
+      }
+
+      if (!card.querySelector('.xmas-spec-bow')) {
+        var bow = document.createElement('img');
+        bow.src = PROP + 'christmas-bow.png';
+        bow.alt = '';
+        bow.className = 'xmas-spec-bow';
+        bow.setAttribute('aria-hidden', 'true');
+        card.insertBefore(bow, card.firstChild);
+      }
+
+      if (!card.querySelector('.xmas-spec-flake')) {
+        var fl = document.createElement('img');
+        fl.src = PROP + 'snowflake.png';
+        fl.alt = '';
+        fl.className = 'xmas-spec-flake xmas-spec-flake--l';
+        fl.setAttribute('aria-hidden', 'true');
+        card.appendChild(fl);
+
+        var fr = document.createElement('img');
+        fr.src = PROP + 'snowflake.png';
+        fr.alt = '';
+        fr.className = 'xmas-spec-flake xmas-spec-flake--r';
+        fr.setAttribute('aria-hidden', 'true');
+        card.appendChild(fr);
+      }
+
+      /* 4th card: WhatsApp icon with Santa hat */
+      if (idx === 3) {
+        var iconEl = card.querySelector('.spec-icon');
+        if (iconEl && !iconEl.querySelector('.xmas-spec-wa-wrap')) {
+          iconEl.innerHTML =
+            '<span class="xmas-spec-wa-wrap">' +
+              '<svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true"><path fill="#25D366" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 13.9c-.2.6-1.3 1.2-1.8 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.2-.2-1.2-1.6-1.2-3 0-1.4.7-2.1 1-2.4.2-.2.6-.3.8-.3h.6c.2 0 .4 0 .6.5.2.5.8 1.9.9 2 .1.2.1.3 0 .5-.1.2-.2.3-.3.4-.2.2-.3.3-.4.5-.2.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.2.1.4.1.5-.1.2-.2.7-.8.9-1.1.2-.2.4-.2.6-.1.2.1 1.6.8 1.9.9.3.1.5.2.5.3 0 .2 0 .7-.2 1.3z"/></svg>' +
+              '<img src="' + PROP + 'santa-hat.png" alt="" class="xmas-spec-wa-hat" aria-hidden="true">' +
+            '</span>';
+        }
+      }
+
+      if (!card.querySelector('.xmas-spec-divider')) {
+        var div = document.createElement('div');
+        div.className = 'xmas-spec-divider';
+        div.setAttribute('aria-hidden', 'true');
+        div.innerHTML = '<span>🎄</span>';
+        card.appendChild(div);
+      }
+    });
+  }
+
+  /* ---------------------------------------------------------
      7. Lookbook Floating Particles Swap
   --------------------------------------------------------- */
   function initLookbookFestive() {
@@ -401,27 +502,80 @@
   }
 
   /* ---------------------------------------------------------
-     10. Footer Festive Garland & Greeting
+     10. Footer Festive Village, Flying Santa Sleigh & Wish
   --------------------------------------------------------- */
   function initFooterFestive() {
     var footer = document.getElementById('contact');
     if (!footer) return;
 
-    if (!footer.querySelector('.xmas-footer-garland')) {
-      var garland = document.createElement('div');
-      garland.className = 'xmas-footer-garland';
-      garland.setAttribute('aria-hidden', 'true');
-      footer.insertBefore(garland, footer.firstChild);
+    if (!footer.querySelector('.xmas-footer-bg')) {
+      var bgImg = document.createElement('img');
+      bgImg.src = 'images/footer_bg/Festive Snowy Christmas Banner.png';
+      bgImg.alt = '';
+      bgImg.className = 'xmas-footer-bg';
+      bgImg.setAttribute('aria-hidden', 'true');
+      footer.insertBefore(bgImg, footer.firstChild);
     }
 
-    var footerBottom = footer.querySelector('.footer__bottom');
-    if (footerBottom && !footer.querySelector('.xmas-footer-wish')) {
-      var wish = document.createElement('div');
-      wish.className = 'xmas-footer-wish';
-      wish.textContent =
-        '🎄 Wishing Puducherry a Merry Christmas & a Joyous New Year — Baked Fresh Since 1963 ✨';
-      footer.insertBefore(wish, footerBottom);
+    if (!footer.querySelector('.xmas-footer-village')) {
+      var village = document.createElement('img');
+      village.src = 'images/footer_bg/Snowy Christmas Village Banner.png';
+      village.alt = '';
+      village.className = 'xmas-footer-village';
+      village.setAttribute('aria-hidden', 'true');
+      footer.insertBefore(village, footer.querySelector('.footer__bottom') || null);
     }
+
+    if (!prefersReducedMotion && !footer.querySelector('.xmas-footer-sleigh')) {
+      var sleigh = document.createElement('video');
+      sleigh.className = 'xmas-footer-sleigh';
+      sleigh.src = 'images/footer_bg/santa-sleigh-clean.webm';
+      sleigh.autoplay = true;
+      sleigh.loop = true;
+      sleigh.muted = true;
+      sleigh.playsInline = true;
+      sleigh.setAttribute('muted', '');
+      sleigh.setAttribute('playsinline', '');
+      sleigh.setAttribute('aria-hidden', 'true');
+      footer.insertBefore(sleigh, footer.querySelector('.footer__bottom') || null);
+      sleigh.play().catch(function () {});
+    }
+
+    /* Add crisp icons to column headings & links matching mockup */
+    var COL_ICONS = [
+      '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg>',
+      '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>',
+      '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>'
+    ];
+    var SHOP_ICON = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M4 10h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9zm5 4v5h6v-5H9zM3 5.5A1.5 1.5 0 0 1 4.5 4h15A1.5 1.5 0 0 1 21 5.5L22 9a2 2 0 0 1-2 2 2 2 0 0 1-2-1.2A2 2 0 0 1 16 11a2 2 0 0 1-2-1.2A2 2 0 0 1 12 11a2 2 0 0 1-2-1.2A2 2 0 0 1 8 11a2 2 0 0 1-2-1.2A2 2 0 0 1 4 11a2 2 0 0 1-2-2l1-3.5z"/></svg>';
+    var WA_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 13.9c-.2.6-1.3 1.2-1.8 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.2-.2-1.2-1.6-1.2-3 0-1.4.7-2.1 1-2.4.2-.2.6-.3.8-.3h.6c.2 0 .4 0 .6.5.2.5.8 1.9.9 2 .1.2.1.3 0 .5-.1.2-.2.3-.3.4-.2.2-.3.3-.4.5-.2.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.2.1.4.1.5-.1.2-.2.7-.8.9-1.1.2-.2.4-.2.6-.1.2.1 1.6.8 1.9.9.3.1.5.2.5.3 0 .2 0 .7-.2 1.3z"/></svg>';
+    var CAL_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14v11z"/></svg>';
+
+    var cols = footer.querySelectorAll('.footer__col');
+    cols.forEach(function (col, idx) {
+      var h4 = col.querySelector('h4');
+      if (h4 && !h4.querySelector('.xmas-col-icon')) {
+        h4.innerHTML = '<span class="xmas-col-icon">' + COL_ICONS[idx % COL_ICONS.length] + '</span><span>' + h4.textContent + '</span>';
+      }
+      if (idx === 0) {
+        col.classList.add('xmas-col-links');
+      } else if (idx === 1) {
+        col.querySelectorAll('a').forEach(function (a) {
+          if (!a.querySelector('.xmas-link-icon')) {
+            a.innerHTML = '<span class="xmas-link-icon">' + SHOP_ICON + '</span><span>' + a.textContent + '</span>';
+          }
+        });
+      } else if (idx === 2) {
+        var waLink = col.querySelector('a');
+        if (waLink && !waLink.querySelector('.xmas-link-icon')) {
+          waLink.innerHTML = '<span class="xmas-link-icon">' + WA_ICON + '</span><span>' + waLink.textContent + '</span>';
+        }
+        var note = col.querySelector('.footer__note');
+        if (note && !note.querySelector('.xmas-link-icon')) {
+          note.innerHTML = '<span class="xmas-link-icon">' + CAL_ICON + '</span><span>' + note.textContent + '</span>';
+        }
+      }
+    });
   }
 
   /* ---------------------------------------------------------
@@ -652,6 +806,7 @@
     initAboutFestive();
     initRibbonBanner();
     initMenuFestive();
+    initSpecialitiesFestive();
     initLookbookFestive();
     initCtaFestive();
     initReviewsFestive();
